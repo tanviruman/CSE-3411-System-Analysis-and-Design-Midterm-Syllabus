@@ -1,0 +1,22 @@
+{
+  "name": "cse-3411-system-analysis-and-design-midterm-syllabus",
+  "version": "1.0.0",
+  "description": "CSE 3411 Requirement Gathering & Feasibility Analysis Exam Guide",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Static HTML site - no build needed'",
+    "lint": "echo 'No linter configured'",
+    "test": "echo 'No tests configured'"
+  },
+  "keywords": [
+    "exam",
+    "guide",
+    "system-analysis",
+    "design"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.1.1"
+  }
+}
