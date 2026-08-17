@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE 3411 — Requirement Gathering & Feasibility Analysis | Exam Guide</title>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root{
+    --bg:#0a0c12;
+    --bg-panel:#12151f;
+    --bg-card:#161a26;
+    --border:#242a3d;
+    --text:#e7e9f3;
+    --text-dim:#98a1b8;
+    --text-faint:#666f8a;
+    --accent:#8b8ff9;
+    --accent2:#c894f5;
+    --good:#5eead4;
+    --bad:#fb7185;
+    --warn:#fbbf24;
+    --mono:'JetBrains Mono','Courier New',monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI',Inter,system-ui,-apple-system,sans-serif;
+    line-height:1.65;
+  }
+  /* Scroll progress bar */
+  #progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    z-index:1000; transition:width .1s ease-out;
+  }
+  a{color:var(--accent);}
+  .layout{display:flex; max-width:1400px; margin:0 auto;}
+  /* Sidebar */
+  #sidebar{
+    position:fixed; top:0; left:0; width:280px; height:100vh;
+    background:var(--bg-panel); border-right:1px solid var(--border);
+    overflow-y:auto; padding:22px 0 40px 0; z-index:900;
+  }
+  #sidebar::-webkit-scrollbar{width:6px;}
+  #sidebar::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}
+  .brand{
+    padding:0 22px 18px 22px; border-bottom:1px solid var(--border); margin-bottom:14px;
+  }
+  .brand .tag{
+    font-size:10.5px; letter-spacing:2px; color:var(--accent2); text-transform:uppercase; font-weight:700;
+  }
+  .brand h1{
+    font-size:16px; margin:6px 0 4px 0; line-height:1.3;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .brand p{font-size:11.5px; color:var(--text-faint); margin:0;}
+  nav.toc{padding:0 10px;}
+  nav.toc .group-title{
+    font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-faint);
+    padding:14px 12px 6px 12px; font-weight:700;
+  }
+  nav.toc a{
+    display:block; padding:6px 12px; font-size:13px; color:var(--text-dim);
+    text-decoration:none; border-radius:6px; border-left:2px solid transparent;
+    transition:all .15s;
+  }
+  nav.toc a:hover{background:var(--bg-card); color:var(--text);}
+  nav.toc a.active{color:var(--accent); border-left:2px solid var(--accent); background:var(--bg-card);}
+  /* Main content */
+  #main{margin-left:280px; padding:34px 46px 100px 46px; max-width:980px;}
+  @media (max-width:900px){
+    #sidebar{transform:translateX(-100%); transition:transform .2s;}
+    #sidebar.open{transform:translateX(0);}
+    #main{margin-left:0; padding:34px 20px 100px 20px;}
+    #menu-btn{display:flex !important;}
+  }
+  #menu-btn{
+    display:none; position:fixed; top:14px; left:14px; z-index:1100;
+    width:38px; height:38px; background:var(--bg-card); border:1px solid var(--border);
+    border-radius:8px; color:var(--text); align-items:center; justify-content:center; cursor:pointer;
+  }
+  header.hero{margin-bottom:36px;}
+  header.hero .pill{
+    display:inline-block; font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--accent2); border:1px solid var(--border); padding:4px 10px; border-radius:20px; margin-bottom:14px;
+  }
+  header.hero h1{
+    font-size:34px; margin:0 0 10px 0; line-height:1.15;
+    background:linear-gradient(90deg,#fff,var(--accent) 70%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  header.hero p.sub{color:var(--text-dim); font-size:15px; max-width:680px;}
+  section{margin-bottom:52px; scroll-margin-top:20px;}
+  h2{
+    font-size:24px; margin:0 0 6px 0; padding-bottom:12px; border-bottom:1px solid var(--border);
+    color:#fff;
+  }
+  h2 .num{color:var(--accent); margin-right:8px; font-family:var(--mono);}
+  h3{font-size:17px; color:var(--accent2); margin:26px 0 10px 0;}
+  h4{font-size:14.5px; color:var(--text); margin:18px 0 8px 0;}
+  p{color:var(--text-dim); margin:8px 0;}
+  ul,ol{color:var(--text-dim); padding-left:22px;}
+  li{margin:5px 0;}
+  strong{color:var(--text);}
+  .card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:10px;
+    padding:18px 20px; margin:14px 0;
+  }
+  .card-title{font-weight:700; color:#fff; font-size:14.5px; margin-bottom:8px; display:flex; align-items:center; gap:8px;}
+  .tag-num{
+    display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#0a0c12; font-weight:800;
+    font-size:12px; border-radius:6px; flex-shrink:0;
+  }
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr;}}
+  .merit, .demerit{
+    border-radius:8px; padding:12px 14px; font-size:13.5px;
+  }
+  .merit{background:rgba(94,234,212,.07); border:1px solid rgba(94,234,212,.25);}
+  .demerit{background:rgba(251,113,133,.07); border:1px solid rgba(251,113,133,.25);}
+  .merit .lbl{color:var(--good); font-weight:700; font-size:11px; letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; display:block;}
+  .demerit .lbl{color:var(--bad); font-weight:700; font-size:11px; letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; display:block;}
+  .merit ul, .demerit ul{margin:0; padding-left:18px; color:var(--text-dim);}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px;}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:left;}
+  th{background:var(--bg-panel); color:var(--accent2); font-size:12px; text-transform:uppercase; letter-spacing:.5px;}
+  td{color:var(--text-dim);}
+  tr:nth-child(even) td{background:rgba(255,255,255,.015);}
+  .num-cell{font-family:var(--mono); text-align:right;}
+  .profit{color:var(--good); font-weight:700;}
+  .loss{color:var(--bad); font-weight:700;}
+  .exam-tag{
+    display:inline-block; font-size:10.5px; font-family:var(--mono); background:var(--bg-panel);
+    border:1px solid var(--border); color:var(--accent); padding:2px 8px; border-radius:5px; margin:2px 4px 2px 0;
+  }
+  .problem-box{
+    background:var(--bg-card); border:1px solid var(--border); border-left:3px solid var(--accent);
+    border-radius:8px; padding:16px 20px; margin:16px 0;
+  }
+  .problem-box .term{font-family:var(--mono); font-size:11.5px; color:var(--accent2); margin-bottom:6px;}
+  .solution-box{
+    background:rgba(139,143,249,.06); border:1px solid rgba(139,143,249,.25);
+    border-radius:8px; padding:16px 20px; margin:10px 0;
+  }
+  .solution-box .lbl{color:var(--accent); font-weight:700; font-size:11px; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; display:block;}
+  .caution{
+    background:rgba(251,191,36,.07); border:1px solid rgba(251,191,36,.3); border-radius:8px;
+    padding:12px 16px; margin:12px 0; font-size:13.5px; color:#fde68a;
+  }
+  .caution strong{color:var(--warn);}
+  .formula{
+    background:#0d1018; border:1px solid var(--border); border-radius:8px; padding:14px 18px;
+    margin:12px 0; text-align:center; overflow-x:auto;
+  }
+  .divider{height:1px; background:var(--border); margin:22px 0;}
+  code{background:var(--bg-panel); padding:2px 6px; border-radius:4px; font-family:var(--mono); font-size:12.5px; color:var(--accent2);}
+  .badge-row{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;}
+  .badge{
+    background:var(--bg-panel); border:1px solid var(--border); padding:5px 12px; border-radius:20px;
+    font-size:12px; color:var(--text-dim);
+  }
+  .steps{counter-reset:step;}
+  .steps li{list-style:none; position:relative; padding-left:8px; margin:10px 0;}
+  .steps li::before{
+    counter-increment:step; content:counter(step); position:absolute; left:-26px; top:0;
+    width:20px; height:20px; background:var(--bg-panel); border:1px solid var(--accent); color:var(--accent);
+    border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+  .steps{padding-left:26px;}
+  footer{
+    margin-left:280px; padding:24px 46px; border-top:1px solid var(--border); color:var(--text-faint); font-size:12.5px;
+  }
+  @media(max-width:900px){footer{margin-left:0;}}
+  .toolbox-icon{opacity:.7;}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="tag">CSE 3411 · Midterm</div>
+      <h1>Requirement Gathering<br>& Feasibility Analysis</h1>
+      <p>Complete exam guide · UIU System Analysis & Design</p>
+    </div>
+    <nav class="toc" id="toc">
+      <div class="group-title">Start Here</div>
+      <a href="#overview">Exam Pattern & Strategy</a>
+
+      <div class="group-title">Requirement Gathering</div>
+      <a href="#req-what">What & Why</a>
+      <a href="#req-info-types">Types of Information</a>
+      <a href="#req-sources">Sources of Information</a>
+      <a href="#req-tools">6 Information-Gathering Tools</a>
+      <a href="#req-interview">Interview — Deep Dive</a>
+      <a href="#req-questionnaire">Questionnaire — Deep Dive</a>
+      <a href="#req-jad">JAD — Deep Dive</a>
+      <a href="#req-stakeholder">Stakeholder Analysis</a>
+      <a href="#req-benchmark">Benchmarking & Comparison Table</a>
+      <a href="#req-gap">Gap Analysis</a>
+      <a href="#req-priority">MoSCoW & Kano Model</a>
+
+      <div class="group-title">Feasibility Analysis</div>
+      <a href="#feas-what">What is Feasibility?</a>
+      <a href="#feas-types">6 Types of Feasibility</a>
+      <a href="#feas-cost">Cost Classification & Break-Even</a>
+      <a href="#feas-cashflow">Cash Flow Method (Formula)</a>
+      <a href="#feas-npv">NPV Method (Formula)</a>
+      <a href="#feas-steps">Feasibility Study Steps & Report</a>
+      <a href="#feas-swot">SWOT Analysis</a>
+
+      <div class="group-title">Solved Past Papers</div>
+      <a href="#solved-q2">Q2 — Info-Gathering Tool Answers</a>
+      <a href="#solved-q4">Q4 — Cash Flow / NPV Math (all 5 terms)</a>
+
+      <div class="group-title">Final Prep</div>
+      <a href="#cheatsheet">Cheat Sheet</a>
+      <a href="#practice">Practice Problems</a>
+    </nav>
+  </aside>
+
+  <main id="main">
+
+    <header class="hero">
+      <span class="pill">CO2 · CO4 — Short & Mathematical Questions</span>
+      <h1>Requirement Gathering & Feasibility Analysis</h1>
+      <p class="sub">Built strictly from your Content-03 (Requirement Gathering & Analysis) and Content-04 (Feasibility Analysis) slide decks, cross-checked against every Q2 (information-gathering) and Q4 (cash flow/NPV) question from your six most recent CSE 3411 midterms — Spring'24 through Fall'25.</p>
+    </header>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section id="overview">
+      <h2><span class="num">00</span>Exam Pattern & Strategy</h2>
+      <p>Across all six midterms, your syllabus scope (Requirement Gathering + Feasibility Analysis) shows up in exactly <strong>two recurring question slots</strong>. Know these cold and you cover almost all the marks available from these two topics.</p>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title"><span class="tag-num">Q2</span>Information Gathering Tool</div>
+          <p style="margin-top:0">Appears in <strong>every single midterm</strong>, worth <strong>5 marks</strong> (1+2+2), tagged <strong>[CO2]</strong>. Given a scenario "in its initial stage before launch," you must:</p>
+          <ol>
+            <li>Name <strong>one</strong> best-suited information-gathering tool (1 mark)</li>
+            <li>Mention <strong>sources of information</strong> + merits/demerits of that tool (2 marks)</li>
+            <li>State the <strong>expected outcome</strong> of the process (2 marks)</li>
+          </ol>
+          <p><strong>Fall'25 variant:</strong> only asks merits/demerits (no sources) + a separate MoSCoW question.<br><strong>Summer'25 variant:</strong> asks you to justify your tool choice by comparing it against two other less-suitable tools.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="tag-num">Q4</span>Cash Flow / NPV Math</div>
+          <p style="margin-top:0">Appears in <strong>every midterm except Summer'24</strong>, worth <strong>3–4 marks</strong>, tagged <strong>[CO4]</strong>. You're given a multi-year investment + revenue schedule and an interest/inflation/depreciation rate, then asked to find <strong>Profit or Loss using the Cash Flow Method</strong> (occasionally NPV).</p>
+          <div class="caution"><strong>Trap to know:</strong> almost every paper gives you an interest/inflation rate — but when the question says <em>"through the Cash Flow Method"</em> specifically (not NPV), that rate is <strong>not used</strong> in the calculation. It's a distractor testing whether you know Cash Flow ≠ NPV. Only use the rate when NPV is explicitly asked, or when a follow-up part (like a required-ROI calculation) needs it.</div>
+        </div>
+      </div>
+
+      <p>Other short-question fragments seen: <span class="badge-row">
+        <span class="badge">Types of feasibility — mention/differentiate</span>
+        <span class="badge">MoSCoW definition</span>
+        <span class="badge">Compare tools</span>
+      </span></p>
+    </section>
+
+    <!-- ============ WHAT & WHY ============ -->
+    <section id="req-what">
+      <h2><span class="num">01</span>What is Requirement Gathering & Analysis?</h2>
+      <p>The process of gathering and defining the requirements for a software system, so that development is based on a <strong>clear, concise, correct and comprehensive</strong> understanding of the customer's needs. It involves stakeholders from every relevant level.</p>
+      <p><strong>Why this phase matters:</strong> very often, the end product does not match what the client actually expected — the gap between "client expectation" and "client receives" is exactly what this phase exists to close.</p>
+
+      <h3>Types of Requirements</h3>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Functional Requirements</div>
+          <p style="margin:0">Describe <em>what</em> the system must do — features, behaviors, tasks.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Non-Functional Requirements</div>
+          <p style="margin:0">Describe <em>how</em> the system should perform — quality attributes like performance, security, usability.</p>
+        </div>
+      </div>
+
+      <h3>Characteristics of a Good Requirement</h3>
+      <p>A good requirement should be: <strong>Clear, Specific, Complete, Consistent, Measurable/Testable, Feasible, Traceable</strong>.</p>
+
+      <h3>Requirement Ambiguity</h3>
+      <p>A requirement is ambiguous when it can be understood in more than one way. Common sources: vague terms ("fast", "secure", "user-friendly", "as soon as possible") and missing conditions/exceptions. Ambiguity must always be removed before development begins — it causes rework, errors, and untestable requirements.</p>
+    </section>
+
+    <!-- ============ TYPES OF INFO ============ -->
+    <section id="req-info-types">
+      <h2><span class="num">02</span>Types of Information Needed</h2>
+      <p>To build accurate requirements, you first need complete, reliable information about three areas:</p>
+      <div class="card">
+        <div class="card-title">1. About the Organization</div>
+        <ul>
+          <li><strong>Vision</strong> — what the organization aims to become</li>
+          <li><strong>Mission</strong> — why it exists, its purpose and value</li>
+          <li><strong>Goals</strong> — measurable targets supporting vision/mission</li>
+          <li><strong>Policies</strong> — rules ensuring ethical, compliant operation</li>
+          <li><strong>Organizational Structure</strong> — roles, responsibilities, hierarchy</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">2. About Human Resources / Users</div>
+        <ul>
+          <li>Type of user (Manager / Executive / Supervisor, etc.)</li>
+          <li>Job responsibilities (role management)</li>
+          <li>Interpersonal relationships</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">3. About Works</div>
+        <ul>
+          <li>List of works/activities</li>
+          <li>Process flow of works/tasks</li>
+          <li>Methods, procedures, business rules</li>
+          <li>Work schedule</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SOURCES ============ -->
+    <section id="req-sources">
+      <h2><span class="num">03</span>Sources of Information</h2>
+      <p>Major steps of information gathering: <strong>(1)</strong> identify sources of information → <strong>(2)</strong> determine effective tools → <strong>(3)</strong> apply best practices of the chosen tool.</p>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Internal Sources <em style="color:var(--text-faint); font-weight:400; font-size:11.5px;">(existing organization)</em></div>
+          <ul>
+            <li>Existing / official documentation</li>
+            <li>Personnel / staff</li>
+            <li>Existing users / customers</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">External Sources</div>
+          <ul>
+            <li>Benchmark products</li>
+            <li>Online reports / write-ups</li>
+            <li>Research papers / online articles</li>
+            <li>Related authorities / experts</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Full Categorization Table (as asked directly in slides)</h3>
+      <table>
+        <tr><th>Source</th><th>Category</th></tr>
+        <tr><td>Benchmark Products Study</td><td>External</td></tr>
+        <tr><td>Newspapers & Professional Journals</td><td>External</td></tr>
+        <tr><td>Personal Staff</td><td>Internal</td></tr>
+        <tr><td>Professional / Consultant</td><td>Internal / External</td></tr>
+        <tr><td>System Documentation</td><td>Internal</td></tr>
+        <tr><td>The Users</td><td>Internal / External</td></tr>
+        <tr><td>Reports and Transaction Documents</td><td>Internal</td></tr>
+        <tr><td>Vendors / Suppliers</td><td>External</td></tr>
+        <tr><td>Government Documents</td><td>External</td></tr>
+        <tr><td>Online</td><td>External</td></tr>
+      </table>
+    </section>
+
+    <!-- ============ TOOLS (CORE) ============ -->
+    <section id="req-tools">
+      <h2><span class="num">04</span>The 6 Information-Gathering Tools <span style="color:var(--accent2); font-size:14px;">★ core Q2 material</span></h2>
+      <p>Memorize all six with their merits/demerits — Q2 always asks you to pick <strong>one</strong> that fits a given scenario best, so you need to be able to compare them on the spot.</p>
+
+      <h3>1. Review Documents, Procedures, Forms</h3>
+      <p>First step for existing organizations — going through company documentation, manuals, rules, forms, meeting minutes, government rules, and yearly reports to find the general standards of the system.</p>
+      <div class="grid2">
+        <div class="merit"><span class="lbl">Merits</span><ul>
+          <li>Very useful for initial concept</li>
+          <li>Up-to-date manuals save hours of time</li>
+          <li>Determines basic requirements</li>
+          <li>Printed forms are useful for UI design</li>
+        </ul></div>
+        <div class="demerit"><span class="lbl">Demerits</span><ul>
+          <li>Outdated manuals ≠ current system</li>
+          <li>Cannot deliver all required info</li>
+          <li>Time-consuming</li>
+          <li>Needs clearance / confidentiality</li>
+        </ul></div>
+      </div>
+
+      <h3>2. On-Site Observation</h3>
+      <p>Recognizing and noting people, objects, environment and activities. The goal is to get as close as possible to the real system, while the analyst stays detached from what is being observed. Done in-person, via video, in labs, etc.</p>
+      <p><strong>Two types:</strong> <em>Obtrusive</em> (subjects know they're observed) vs <em>Unobtrusive</em> (subjects don't know).</p>
+      <div class="grid2">
+        <div class="merit"><span class="lbl">Merits</span><ul>
+          <li>Real-time information</li>
+          <li>Contextual understanding</li>
+          <li>Closer connection with organization</li>
+          <li>Exact problem can be identified</li>
+        </ul></div>
+        <div class="demerit"><span class="lbl">Demerits</span><ul>
+          <li>Attitudes/motivations not observed — only actions</li>
+          <li>No in-depth analysis</li>
+          <li>Respondents may behave differently when watched</li>
+          <li>Time-consuming</li>
+        </ul></div>
+      </div>
+
+      <h3>3. Interviews</h3>
+      <p>A face-to-face situation where the interviewer asks the interviewee designed questions to gather information about a problem area.</p>
+      <div class="grid2">
+        <div class="merit"><span class="lbl">Merits</span><ul>
+          <li>Fast way to analyze the system, if the right person is interviewed</li>
+          <li>Effective for complex subjects</li>
+          <li>Flexible — great for exploring unknown areas</li>
+          <li>Follow-up questions based on prior responses</li>
+        </ul></div>
+        <div class="demerit"><span class="lbl">Demerits</span><ul>
+          <li>Long preparation time</li>
+          <li>Takes long to conduct</li>
+          <li>Needs a skillful interviewer</li>
+          <li>Multiple interviews = more time & money</li>
+        </ul></div>
+      </div>
+
+      <h3>4. Questionnaires</h3>
+      <p>A list of questions/items used to gather data on attitudes, experiences, or opinions — can collect qualitative and quantitative data. Types: short-answer, long-answer (not suggested), MCQ, True/False, fill-in-the-blanks, checkboxes, linear scale (1–5).</p>
+      <div class="grid2">
+        <div class="merit"><span class="lbl">Merits</span><ul>
+          <li>Economical, requires less skill to run</li>
+          <li>Maintains anonymity</li>
+          <li>Can target a mass audience</li>
+          <li>Easier data collection & analysis</li>
+        </ul></div>
+        <div class="demerit"><span class="lbl">Demerits</span><ul>
+          <li>Low response rates</li>
+          <li>Bias & subjectivity</li>
+          <li>Mostly short answers, no elaboration</li>
+          <li>No chance to clarify doubts either side</li>
+          <li>Uninterested/uninformed respondents skew data</li>
+        </ul></div>
+      </div>
+
+      <h3>5. Joint Application Development (JAD)</h3>
+      <p>A methodology involving the client/end user in design and development through collaborative workshops ("JAD sessions"). Focuses on team-based development and group consensus — best when group agreement matters more than individual opinion.</p>
+      <p><strong>Typical participants:</strong> Project Sponsor/Client, End Users, System Analysts/Facilitators, Developers/Designers, Subject Matter Experts (SMEs).</p>
+      <div class="grid2">
+        <div class="merit"><span class="lbl">Merits</span><ul>
+          <li>Direct end-user involvement in defining needs</li>
+          <li>Builds group consensus, reduces conflicting requirements</li>
+          <li>Faster convergence than many separate interviews</li>
+        </ul></div>
+        <div class="demerit"><span class="lbl">Demerits</span><ul>
+          <li>Hard to schedule all key stakeholders together</li>
+          <li>Needs a skilled facilitator</li>
+          <li>Costly to organize (venue, time of many people at once)</li>
+        </ul></div>
+      </div>
+
+      <h3>6. Online</h3>
+      <p>Digital methods/technologies to collect, analyze and manage data from online sources — articles, books, reviews, academic papers, and benchmark products, used to set the standard. Includes: web scraping, online surveys, social media monitoring, databases & repositories, search engines, online libraries, analytics tools, forums & communities.</p>
+      <div class="grid2">
+        <div class="merit"><span class="lbl">Merits</span><ul>
+          <li>Wide, fast access to competitor/benchmark data</li>
+          <li>Low cost, no scheduling needed</li>
+          <li>Good for setting feature standards early</li>
+        </ul></div>
+        <div class="demerit"><span class="lbl">Demerits</span><ul>
+          <li>Data quality/reliability varies</li>
+          <li>Not specific to your organization's exact context</li>
+          <li>Requires technical skill (e.g. scraping) for some methods</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- ============ INTERVIEW DEEP DIVE ============ -->
+    <section id="req-interview">
+      <h2><span class="num">05</span>Interview — Deep Dive</h2>
+      <h3>Steps to Conduct a Good Interview</h3>
+      <ol class="steps">
+        <li><strong>Select interviewees</strong> — any important stakeholder; learn their background beforehand.</li>
+        <li><strong>Prepare</strong> — familiarize yourself with the agenda, prepare a checklist of questions.</li>
+        <li><strong>Conduct</strong> — summarize the problem, give the interviewee incentive to respond, collect responses.</li>
+        <li><strong>Summarize</strong> — capture the key points and insights from the session.</li>
+      </ol>
+      <h3>Common Tips</h3>
+      <ul>
+        <li>Don't jump straight into questions — greet, introduce yourself, ease into it</li>
+        <li>Establish rapport, put the interviewee at ease</li>
+        <li>Know what to ask (and what not to)</li>
+        <li>Phrase questions clearly and concisely</li>
+        <li>Listen more, talk less</li>
+        <li>Take notes / record if permitted</li>
+        <li>Ask <strong>open-ended</strong> questions, not questions with pre-set choices</li>
+        <li>Never ask <strong>leading/loaded</strong> questions (ones that push toward an answer) or threatening ones</li>
+        <li>Close with a summary and review of feedback — don't end abruptly</li>
+      </ul>
+      <div class="caution"><strong>Exam-favorite distinction:</strong> "The recent UIU website update seems fantastic, don't you think?" is a <em>leading question</em>. "What do you think about the recent UIU website update?" is the correctly phrased <em>open-ended</em> version.</div>
+    </section>
+
+    <!-- ============ QUESTIONNAIRE DEEP DIVE ============ -->
+    <section id="req-questionnaire">
+      <h2><span class="num">06</span>Questionnaire — Deep Dive</h2>
+      <p><strong>Question types:</strong> Short Answers, Long Answers (not suggested — hard to analyze at scale), Multiple Choice, True/False, Fill in the Blanks, Checkboxes, Linear Scale (1–5).</p>
+      <p>Best used when you need <strong>mass-audience, low-cost, anonymous</strong> feedback and can predict the likely range of answers in advance.</p>
+    </section>
+
+    <!-- ============ JAD DEEP DIVE ============ -->
+    <section id="req-jad">
+      <h2><span class="num">07</span>Joint Application Development — Deep Dive</h2>
+      <p>JAD sessions bring the right people into one room (or call) so requirements converge through consensus instead of being reconciled afterward from many separate interviews. Best suited for <strong>cross-functional projects</strong> where different departments must agree on shared features.</p>
+    </section>
+
+    <!-- ============ STAKEHOLDER ANALYSIS ============ -->
+    <section id="req-stakeholder">
+      <h2><span class="num">08</span>Stakeholder Analysis</h2>
+      <p>The process of identifying everyone affected by, or able to affect, a project, and understanding their needs, interests, and influence. It's carried out <strong>before</strong> finalizing the feature list, so all needs and expectations are aligned.</p>
+      <p><strong>Feature list fixation by stakeholder role — example structure:</strong></p>
+      <ul>
+        <li><strong>Admin</strong> — Activity 1, Activity 2…</li>
+        <li><strong>User</strong> — Activity 1, Activity 2…</li>
+        <li><strong>Guest</strong></li>
+        <li><strong>Sponsors</strong></li>
+      </ul>
+    </section>
+
+    <!-- ============ BENCHMARK ============ -->
+    <section id="req-benchmark">
+      <h2><span class="num">09</span>Benchmarking & Comparison Tables</h2>
+      <p><strong>Product benchmarking</strong> = testing your product against competitors' to see where you rank in consumer preference. It compares to past performance, key metrics, and industry standard.</p>
+      <div class="grid2">
+        <div class="merit"><span class="lbl">Merits</span><ul>
+          <li>Keeps improving internal operations</li>
+          <li>Shows what's working / not working</li>
+          <li>Lets you adopt or improve on competitors' practices</li>
+          <li>Focuses on what drives customer satisfaction/loyalty</li>
+        </ul></div>
+        <div class="demerit"><span class="lbl">Demerits</span><ul>
+          <li>Hard to identify good, specific benchmark products</li>
+          <li>Hard to find reliable, relevant data</li>
+          <li>Risky if you copy without regard for your own strengths/uniqueness</li>
+          <li>Misleading if benchmarks are unrealistic/unsuitable</li>
+        </ul></div>
+      </div>
+      <h3>Comparison Table</h3>
+      <p>A table with <strong>columns for products/services</strong> and <strong>rows for attributes</strong> — enables quick feature-by-feature comparison.</p>
+      <p><strong>Steps to create one:</strong> select a subject to benchmark → decide which organizations to benchmark → document your current processes → collect & analyze data → measure your performance against the collected data.</p>
+      <p><strong>When you don't need one:</strong> options aren't mutually exclusive; the product is simple (few comparable attributes); it's cheap/replaceable; or it's unique/hard to compare.</p>
+      <table>
+        <tr><th>Feature</th><th>Competitor A</th><th>Competitor B</th><th>Competitor C</th><th>Proposed System</th></tr>
+        <tr><td>News</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+        <tr><td>Live Scores</td><td>✔</td><td>✔</td><td>❌</td><td>✔</td></tr>
+        <tr><td>Login</td><td>✔</td><td>❌</td><td>✔</td><td>✔</td></tr>
+        <tr><td>Ticket Booking</td><td>❌</td><td>❌</td><td>✔</td><td>✔</td></tr>
+      </table>
+    </section>
+
+    <!-- ============ GAP ANALYSIS ============ -->
+    <section id="req-gap">
+      <h2><span class="num">10</span>Gap Analysis</h2>
+      <p>A method of assessing whether business requirements/objectives are being met and, if not, what steps close the gap. Used by project managers/process-improvement teams as the starting point for an action plan. Sources: benchmark products, academic papers, online articles, stakeholder expectations.</p>
+      <h3>4 Steps in Gap Analysis</h3>
+      <ol class="steps">
+        <li>Identify Current State</li>
+        <li>Define Desired State</li>
+        <li>Analyze Gaps</li>
+        <li>Develop Action Plans</li>
+      </ol>
+      <table>
+        <tr><th>Process</th><th>Current State</th><th>Desired State</th><th>Identified Gap</th></tr>
+        <tr><td>e.g., Patient Registration</td><td>Manual, paper-based</td><td>Online self-registration</td><td>No digital intake system</td></tr>
+      </table>
+    </section>
+
+    <!-- ============ PRIORITIZATION ============ -->
+    <section id="req-priority">
+      <h2><span class="num">11</span>Prioritization: MoSCoW & Kano Model</h2>
+      <p>Prioritizing requirements = deciding which matter most and should be built first — because resources are limited, not all requirements are equally critical, and it manages stakeholder expectations while reducing project risk.</p>
+
+      <h3>MoSCoW Method <span class="exam-tag">Fall'25 — asked directly [2 marks]</span></h3>
+      <p>Divides requirements into four groups:</p>
+      <table>
+        <tr><th>Category</th><th>Meaning</th></tr>
+        <tr><td><strong>Must Have</strong></td><td>Essential — without these, the system fails</td></tr>
+        <tr><td><strong>Should Have</strong></td><td>Important but not critical — can be delivered later</td></tr>
+        <tr><td><strong>Could Have</strong></td><td>Useful but optional — included only if resources allow</td></tr>
+        <tr><td><strong>Won't Have (for now)</strong></td><td>Out of scope for the current release</td></tr>
+      </table>
+      <div class="solution-box">
+        <span class="lbl">Model Answer — "What is MoSCoW and why is it used?"</span>
+        <p style="margin:0">MoSCoW is a requirement-prioritization technique that sorts features into Must/Should/Could/Won't Have categories. It is used because it gives teams a clear, shared way to decide what to build first when resources and time are limited, helping avoid confusion and manage stakeholder expectations.</p>
+      </div>
+
+      <h3>Kano Model</h3>
+      <p>Categorizes features by customer satisfaction impact:</p>
+      <ul>
+        <li><strong>Basic Needs</strong> — must-haves; missing them upsets users, but having them is just "expected"</li>
+        <li><strong>Performance Needs</strong> — the better these work, the happier users are</li>
+        <li><strong>Delighters</strong> — surprise features that make users extra happy</li>
+      </ul>
+
+      <h3>Feature List Fixation</h3>
+      <p>After gathering info and running the above analyses, fix your final feature list by trying to cover <strong>(a)</strong> all features found through Gap Analysis and <strong>(b)</strong> all standard features found in benchmark products.</p>
+    </section>
+
+    <!-- ============ FEASIBILITY WHAT ============ -->
+    <section id="feas-what">
+      <h2><span class="num">12</span>What is Feasibility Analysis?</h2>
+      <p>An assessment of the <strong>practicality/sustainability</strong> of a proposed project or system. It determines the probability of success and practical benefit to the organization — the goal is to decide if the project is <strong>worth pursuing</strong>. It reduces risk, saves resources, and helps meet objectives.</p>
+      <div class="solution-box">
+        <span class="lbl">Model Answer — "Define feasibility analysis" <span class="exam-tag">Spring'25 Q4</span></span>
+        <p style="margin:0">Feasibility analysis is an assessment carried out before or during system development to determine whether a proposed project is practical and sustainable — technically, economically, and operationally — and whether it is worth pursuing given the organization's resources and constraints.</p>
+      </div>
+    </section>
+
+    <!-- ============ FEASIBILITY TYPES ============ -->
+    <section id="feas-types">
+      <h2><span class="num">13</span>6 Types of Feasibility</h2>
+      <table>
+        <tr><th>Type</th><th>What it Evaluates</th></tr>
+        <tr><td><strong>1. Economical / Financial</strong></td><td>Cost-benefit analysis — hardware/software cost, dev & maintenance cost vs. potential revenue; profit/loss via Cash Flow or NPV</td></tr>
+        <tr><td><strong>2. Technical / Technological</strong></td><td>Whether current or available technology can support the project's hardware/software needs</td></tr>
+        <tr><td><strong>3. Human Resources</strong></td><td>Whether there are enough skilled people/team members to get the job done</td></tr>
+        <tr><td><strong>4. Behavioral / Market</strong></td><td>Whether the market is willing/able to accept the system — demographic, social, cultural, academic, psychological factors</td></tr>
+        <tr><td><strong>5. Legal / Political</strong></td><td>Whether the project conforms to legal/ethical requirements — data protection, social media law, licenses, copyright</td></tr>
+        <tr><td><strong>6. Schedule</strong></td><td>Whether the deadline is realistic given the resources available</td></tr>
+      </table>
+    </section>
+
+    <!-- ============ COST / BREAKEVEN ============ -->
+    <section id="feas-cost">
+      <h2><span class="num">14</span>Cost Classification & Break-Even Point</h2>
+      <table>
+        <tr><th>Pair</th><th>Meaning</th></tr>
+        <tr><td><strong>Tangible</strong> vs <strong>Intangible</strong></td><td>Obvious & measurable cost vs. hard-to-measure cost</td></tr>
+        <tr><td><strong>Fixed</strong> vs <strong>Variable</strong></td><td>Constant, unchanged vs. changes with usage</td></tr>
+        <tr><td><strong>Direct</strong> vs <strong>Indirect</strong></td><td>Project-specific vs. general/shared</td></tr>
+      </table>
+      <h3>Break-Even Point</h3>
+      <p>The point at which cost and income are exactly equal — <strong>neither profit nor loss</strong>.</p>
+    </section>
+
+    <!-- ============ CASH FLOW METHOD ============ -->
+    <section id="feas-cashflow">
+      <h2><span class="num">15</span>Cash Flow Method — Formula & Worked Example</h2>
+      <p>The <strong>simple/undiscounted</strong> way to check profitability. For every year, compute cash flow, then accumulate it across the project's life:</p>
+      <div class="formula">\[ \text{Cash Flow}_{year} = \text{Revenue}_{year} - \text{Expense}_{year} \]</div>
+      <div class="formula">\[ \text{Accumulated Cash Flow} = \sum \text{Cash Flow up to that year} \]</div>
+      <p>If the <strong>final accumulated cash flow is positive → Profit</strong>. If negative → <strong>Loss</strong>. This method does <strong>not</strong> discount future money — it ignores the time value of money and any given interest/inflation rate.</p>
+
+      <h3>Slide's Reference Example</h3>
+      <p>Invest $5000 (yr0), $4000 (yr1), $2000 (yr2). Return $2000 (yr2), $5000 (yr3), $7000 (yr5). Bank interest 10% (unused here — it's used only for the NPV version of this same problem, see next section).</p>
+      <table>
+        <tr><th>Year</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+        <tr><td>Expense</td><td class="num-cell">5000</td><td class="num-cell">4000</td><td class="num-cell">2000</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">0</td></tr>
+        <tr><td>Revenue</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">2000</td><td class="num-cell">5000</td><td class="num-cell">0</td><td class="num-cell">7000</td></tr>
+        <tr><td>Cash Flow (R−E)</td><td class="num-cell">(5000)</td><td class="num-cell">(4000)</td><td class="num-cell">0</td><td class="num-cell">5000</td><td class="num-cell">0</td><td class="num-cell">7000</td></tr>
+        <tr><td>Accumulated</td><td class="num-cell">(5000)</td><td class="num-cell">(9000)</td><td class="num-cell">(9000)</td><td class="num-cell">(4000)</td><td class="num-cell">(4000)</td><td class="num-cell profit">3000</td></tr>
+      </table>
+      <p>Final accumulated cash flow = <strong class="profit">+$3,000 → Profit</strong>.</p>
+    </section>
+
+    <!-- ============ NPV METHOD ============ -->
+    <section id="feas-npv">
+      <h2><span class="num">16</span>NPV Method — Formula & Worked Example</h2>
+      <p>NPV accounts for the <strong>time value of money</strong> — a dollar today is worth more than a dollar in the future — by discounting every year's amount back to present value:</p>
+      <div class="formula">\[ PV = \frac{FV}{(1+r)^n} \]</div>
+      <div class="formula">\[ NPV = \sum PV(\text{Returns}) - \sum PV(\text{Investments}) \]</div>
+      <table>
+        <tr><th>NPV Result</th><th>Decision</th></tr>
+        <tr><td>NPV &gt; 0</td><td class="profit">Profit / Accept</td></tr>
+        <tr><td>NPV &lt; 0</td><td class="loss">Loss / Reject</td></tr>
+        <tr><td>NPV = 0</td><td>No profit or loss</td></tr>
+      </table>
+
+      <h3>Same Example, Discounted at 10%</h3>
+      <table>
+        <tr><th>Year</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+        <tr><td>Expense</td><td class="num-cell">5000</td><td class="num-cell">4000</td><td class="num-cell">2000</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">0</td></tr>
+        <tr><td>Expense (PV)</td><td class="num-cell">5000</td><td class="num-cell">3636</td><td class="num-cell">1653</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">0</td></tr>
+        <tr><td>Revenue</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">2000</td><td class="num-cell">5000</td><td class="num-cell">0</td><td class="num-cell">7000</td></tr>
+        <tr><td>Revenue (PV)</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">1653</td><td class="num-cell">3757</td><td class="num-cell">0</td><td class="num-cell">4346</td></tr>
+        <tr><td>Cash Flow (PV)</td><td class="num-cell">(5000)</td><td class="num-cell">(3636)</td><td class="num-cell">0</td><td class="num-cell">3757</td><td class="num-cell">0</td><td class="num-cell">4346</td></tr>
+        <tr><td>Accumulated (PV)</td><td class="num-cell">(5000)</td><td class="num-cell">(8636)</td><td class="num-cell">(8636)</td><td class="num-cell">(4879)</td><td class="num-cell">(4879)</td><td class="num-cell loss">(533)</td></tr>
+      </table>
+      <p>Final accumulated NPV cash flow ≈ <strong class="loss">−$533 → Loss</strong>. Notice this flips the answer from the simple Cash Flow Method's "+$3000 profit" — this is exactly why the two methods are tested separately, and why you must read carefully which method the question asks for.</p>
+
+      <h3>Second Slide Example (Capital Investment)</h3>
+      <p>Capital $20,000 invested at yr0. Cash inflows: $5000, $6000, $8000, $7000, $4000 in years 1–5. Bank interest 8%. Find Profit/Loss via NPV.</p>
+      <table>
+        <tr><th>Year</th><th>Cash Flow</th><th>Discount Factor \( (1.08)^{-n} \)</th><th>PV</th></tr>
+        <tr><td>1</td><td class="num-cell">5000</td><td class="num-cell">0.9259</td><td class="num-cell">4629.63</td></tr>
+        <tr><td>2</td><td class="num-cell">6000</td><td class="num-cell">0.8573</td><td class="num-cell">5144.03</td></tr>
+        <tr><td>3</td><td class="num-cell">8000</td><td class="num-cell">0.7938</td><td class="num-cell">6350.06</td></tr>
+        <tr><td>4</td><td class="num-cell">7000</td><td class="num-cell">0.7350</td><td class="num-cell">5145.21</td></tr>
+        <tr><td>5</td><td class="num-cell">4000</td><td class="num-cell">0.6806</td><td class="num-cell">2722.33</td></tr>
+        <tr><td colspan="3"><strong>Total PV of Returns</strong></td><td class="num-cell"><strong>23991.26</strong></td></tr>
+      </table>
+      <div class="formula">\[ NPV = 23991.26 - 20000 = +3991.26 \]</div>
+      <p><strong class="profit">NPV ≈ +$3,991 → Profit, Accept the project.</strong></p>
+    </section>
+
+    <!-- ============ FEASIBILITY STEPS ============ -->
+    <section id="feas-steps">
+      <h2><span class="num">17</span>Steps in a Feasibility Study & Report Structure</h2>
+      <h3>Steps in a Feasibility Study</h3>
+      <ol class="steps">
+        <li>Form a project team and appoint a project leader</li>
+        <li>Mention potential candidate systems</li>
+        <li>Describe and identify characteristics of candidate systems</li>
+        <li>Determine and evaluate performance & cost-effectiveness of each</li>
+        <li>Weigh system performance and cost data</li>
+        <li>Select the best candidate system</li>
+        <li>Prepare the final report</li>
+      </ol>
+      <h3>Feasibility Report Structure</h3>
+      <p><strong>Introduction → Methods & Procedures → Facts & Details → Discussion/Analysis of Facts → Recommendations → Conclusion</strong></p>
+    </section>
+
+    <!-- ============ SWOT ============ -->
+    <section id="feas-swot">
+      <h2><span class="num">18</span>SWOT Analysis</h2>
+      <p>A planning tool that helps a company overcome challenges and decide which new leads to pursue — used when exploring new initiatives, revamping policies, considering a pivot, or altering a plan mid-execution.</p>
+      <table>
+        <tr><th>Quadrant</th><th>Example Content</th></tr>
+        <tr><td><strong>Strengths</strong></td><td>Sufficient financial resources, core competence, strong advertising, acknowledged market leadership</td></tr>
+        <tr><td><strong>Weaknesses</strong></td><td>Little marketing attention, static/informational-only website, no marketing plan or budget</td></tr>
+        <tr><td><strong>Opportunities</strong></td><td>Few competitors, emerging product demand, sufficient workforce, rising popularity of the target service</td></tr>
+        <tr><td><strong>Threats</strong></td><td>Customer diversion, cost of technology, disloyal partners, rising local competition</td></tr>
+      </table>
+    </section>
+
+    <!-- ============ SOLVED Q2 ============ -->
+    <section id="solved-q2">
+      <h2><span class="num">19</span>Solved Past Papers — Q2: Information-Gathering Tool</h2>
+      <p>The scenario changes every term, but the answer skeleton is always the same: <strong>Tool → Sources → Merits/Demerits → Expected Outcome</strong>. Below is a model answer for a new-system, pre-launch scenario (the pattern used in every paper).</p>
+
+      <div class="problem-box">
+        <div class="term">Recurring pattern across Spring'24 · Fall'24 · Spring'25 · Summer'25 · Fall'25 [CO2]</div>
+        <p style="margin:0"><strong>"Considering the scenario was in its initial stage before launch, briefly explain any one tool of information gathering that would be most beneficial. Mention sources of information, merits/demerits, and expected outcome."</strong></p>
+      </div>
+      <div class="solution-box">
+        <span class="lbl">Model Answer Template</span>
+        <p><strong>Tool chosen: Interview</strong> (best default choice for a brand-new, pre-launch system — since there's no existing documentation to review and no live system to observe yet).</p>
+        <p><strong>Sources of information:</strong> project stakeholders, prospective users, domain experts, and business owners/sponsors who understand the intended purpose of the system.</p>
+        <p><strong>Merits:</strong> fast if the right person is interviewed; flexible enough to explore an unknown/new problem space; allows follow-up questions to clarify ambiguous needs.</p>
+        <p><strong>Demerits:</strong> requires a skilled interviewer; long preparation and conduct time; multiple interviews across many stakeholders raise time and cost.</p>
+        <p><strong>Expected outcome:</strong> a clear, validated list of functional and non-functional requirements directly from the people who will use or fund the system, reducing the risk of building the wrong product.</p>
+      </div>
+      <div class="caution"><strong>Alternative valid choice:</strong> if the scenario emphasizes a <em>mass audience</em> (e.g., a public consumer app), <strong>Questionnaire</strong> is often the stronger pick — cite mass reach + anonymity as merits, low response rate + shallow answers as demerits. If the scenario is about matching feature standards to competitors, pick <strong>Online / Benchmarking</strong> instead.</div>
+
+      <h3>Summer'25 Variant — Justify by Comparison</h3>
+      <div class="problem-box">
+        <div class="term">Summer'25 [CO2, 1+2+2]</div>
+        <p style="margin:0"><strong>"…Mention the merits and demerits of the tool you chose, and explain why your choice is better by comparing with two other less suitable tools."</strong></p>
+      </div>
+      <div class="solution-box">
+        <span class="lbl">Model Answer</span>
+        <p>Choose <strong>Interview</strong>, then explicitly contrast:</p>
+        <ul>
+          <li>vs. <strong>Document Review</strong> — not usable here since it's a brand-new module with no existing documentation to review</li>
+          <li>vs. <strong>Questionnaire</strong> — weaker for a small, internal group of expert stakeholders (course teacher, program office, department head) since it can't capture the nuanced approval-workflow logic that follow-up questions in an interview can</li>
+        </ul>
+      </div>
+
+      <h3>Fall'25 Variant — MoSCoW Add-On</h3>
+      <div class="problem-box">
+        <div class="term">Fall'25 [CO2]</div>
+        <p style="margin:0"><strong>2(a) Tool + merits/demerits only [1+2] &nbsp;·&nbsp; 2(b) "What is the MoSCoW method, and why is it used?" [2]</strong></p>
+      </div>
+      <p>Use the MoSCoW model answer from <a href="#req-priority">Section 11</a> for part (b).</p>
+    </section>
+
+    <!-- ============ SOLVED Q4 ============ -->
+    <section id="solved-q4">
+      <h2><span class="num">20</span>Solved Past Papers — Q4: Cash Flow / NPV Math</h2>
+      <p>All five math problems from your midterm history, fully solved below in the same format your exam expects.</p>
+
+      <!-- Spring 24 -->
+      <div class="problem-box">
+        <div class="term">Spring 2024 · CO4 · 3 marks</div>
+        <p style="margin:0">Initial investment $8,000 (yr0), plus $3,000 (yr2) and $5,000 (yr4). Returns $1,200 (yr2), $2,500 (yr3), $4,000 (yr4), $7,000 (yr5). Interest rate 8%. Find Profit/Loss through <strong>Cash Flow Method</strong>.</p>
+      </div>
+      <div class="solution-box">
+        <span class="lbl">Solution</span>
+        <table>
+          <tr><th>Year</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          <tr><td>Expense</td><td class="num-cell">8000</td><td class="num-cell">0</td><td class="num-cell">3000</td><td class="num-cell">0</td><td class="num-cell">5000</td><td class="num-cell">0</td></tr>
+          <tr><td>Revenue</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">1200</td><td class="num-cell">2500</td><td class="num-cell">4000</td><td class="num-cell">7000</td></tr>
+          <tr><td>Cash Flow</td><td class="num-cell">(8000)</td><td class="num-cell">0</td><td class="num-cell">(1800)</td><td class="num-cell">2500</td><td class="num-cell">(1000)</td><td class="num-cell">7000</td></tr>
+          <tr><td>Accumulated</td><td class="num-cell">(8000)</td><td class="num-cell">(8000)</td><td class="num-cell">(9800)</td><td class="num-cell">(7300)</td><td class="num-cell">(8300)</td><td class="num-cell loss">(1300)</td></tr>
+        </table>
+        <p style="margin:0"><strong class="loss">Final = −$1,300 → Loss.</strong> The 8% interest rate is not used here since the Cash Flow Method (not NPV) was asked.</p>
+      </div>
+
+      <!-- Fall 24 -->
+      <div class="problem-box">
+        <div class="term">Fall 2024 · CO4 · 4 marks</div>
+        <p style="margin:0">Initial investment $7,000 (yr0), plus $4,000 (yr3), $3,000 (yr5). Returns $1,000 (yr2), $2,600 (yr3), $3,000 (yr4), $6,000 (yr5). Inflation 10%. <strong>(a)</strong> How much revenue is needed in year 6 for a 5% return on investment? <strong>(b)</strong> Find Profit/Loss through Cash Flow Method.</p>
+      </div>
+      <div class="solution-box">
+        <span class="lbl">Solution</span>
+        <table>
+          <tr><th>Year</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          <tr><td>Expense</td><td class="num-cell">7000</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">4000</td><td class="num-cell">0</td><td class="num-cell">3000</td></tr>
+          <tr><td>Revenue</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">1000</td><td class="num-cell">2600</td><td class="num-cell">3000</td><td class="num-cell">6000</td></tr>
+          <tr><td>Cash Flow</td><td class="num-cell">(7000)</td><td class="num-cell">0</td><td class="num-cell">1000</td><td class="num-cell">(1400)</td><td class="num-cell">3000</td><td class="num-cell">3000</td></tr>
+          <tr><td>Accumulated</td><td class="num-cell">(7000)</td><td class="num-cell">(7000)</td><td class="num-cell">(6000)</td><td class="num-cell">(7400)</td><td class="num-cell">(4400)</td><td class="num-cell loss">(1400)</td></tr>
+        </table>
+        <p><strong>(b) Cash Flow Method → −$1,400 through year 5 → currently a Loss.</strong> (Inflation rate not used for this part.)</p>
+        <p><strong>(a)</strong> Total investment = 7000+4000+3000 = <strong>$14,000</strong>. Desired 5% ROI = 0.05 × 14000 = <strong>$700</strong>. Total revenue required = 14000 + 700 = <strong>$14,700</strong>. Revenue already earned (yr2–5) = 1000+2600+3000+6000 = <strong>$12,600</strong>.</p>
+        <div class="formula">\[ \text{Year 6 revenue needed} = 14700 - 12600 = \$2{,}100 \]</div>
+        <p style="margin:0">Check: adding $2,100 to the −$1,400 running cash flow gives +$700, exactly the 5% ROI target. ✓</p>
+      </div>
+
+      <!-- Spring 25 -->
+      <div class="problem-box">
+        <div class="term">Spring 2025 · CO4 · 4 marks</div>
+        <p style="margin:0">Initial investment $10,000 (yr0), plus $4,000 (yr1), $6,000 (yr3). Returns $2,000 (yr2), $3,500 (yr3), $4,500 (yr4), $9,000 (yr5). Interest 9%. Find Profit/Loss through Cash Flow Method.</p>
+      </div>
+      <div class="solution-box">
+        <span class="lbl">Solution</span>
+        <table>
+          <tr><th>Year</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          <tr><td>Expense</td><td class="num-cell">10000</td><td class="num-cell">4000</td><td class="num-cell">0</td><td class="num-cell">6000</td><td class="num-cell">0</td><td class="num-cell">0</td></tr>
+          <tr><td>Revenue</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">2000</td><td class="num-cell">3500</td><td class="num-cell">4500</td><td class="num-cell">9000</td></tr>
+          <tr><td>Cash Flow</td><td class="num-cell">(10000)</td><td class="num-cell">(4000)</td><td class="num-cell">2000</td><td class="num-cell">(2500)</td><td class="num-cell">4500</td><td class="num-cell">9000</td></tr>
+          <tr><td>Accumulated</td><td class="num-cell">(10000)</td><td class="num-cell">(14000)</td><td class="num-cell">(12000)</td><td class="num-cell">(14500)</td><td class="num-cell">(10000)</td><td class="num-cell loss">(1000)</td></tr>
+        </table>
+        <p style="margin:0"><strong class="loss">Final = −$1,000 → Loss.</strong></p>
+      </div>
+
+      <!-- Summer 25 -->
+      <div class="problem-box">
+        <div class="term">Summer 2025 · CO4 · 3 marks</div>
+        <p style="margin:0">Invest $20,000 (yr0); investment grows by $10,000 more than the previous year's investment for the next two years. Returns: yr2 = half of yr1's investment; yr3 = equal to yr2's investment; yr4 = twice "the investment made in year 3"; yr5 = $50,000. Annual depreciation rate 8%. Determine Profit/Loss via Cash Flow Method.</p>
+      </div>
+      <div class="solution-box">
+        <span class="lbl">Solution</span>
+        <p><strong>Investment schedule:</strong> Yr0 = $20,000 → Yr1 = 20000+10000 = <strong>$30,000</strong> → Yr2 = 30000+10000 = <strong>$40,000</strong>.</p>
+        <p><strong>Return schedule:</strong> Yr2 = ½ × 30,000 = <strong>$15,000</strong>. Yr3 = 40,000 (yr2's investment) = <strong>$40,000</strong>.</p>
+        <div class="caution"><strong>Wording note:</strong> "twice the investment made in year 3" is ambiguous — no actual investment was made in year 3 (investment only runs years 0–2). The most consistent reading is that it refers back to <em>year 3's return figure</em> (which itself equals year 2's investment), giving Yr4 = 2 × 40,000 = <strong>$80,000</strong>. If your teacher intends a different reading, the table structure below still shows you the correct method — just swap in the corrected Yr4 number.</div>
+        <table>
+          <tr><th>Year</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          <tr><td>Expense</td><td class="num-cell">20000</td><td class="num-cell">30000</td><td class="num-cell">40000</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">0</td></tr>
+          <tr><td>Revenue</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">15000</td><td class="num-cell">40000</td><td class="num-cell">80000</td><td class="num-cell">50000</td></tr>
+          <tr><td>Cash Flow</td><td class="num-cell">(20000)</td><td class="num-cell">(30000)</td><td class="num-cell">(25000)</td><td class="num-cell">40000</td><td class="num-cell">80000</td><td class="num-cell">50000</td></tr>
+          <tr><td>Accumulated</td><td class="num-cell">(20000)</td><td class="num-cell">(50000)</td><td class="num-cell">(75000)</td><td class="num-cell">(35000)</td><td class="num-cell">45000</td><td class="num-cell profit">95000</td></tr>
+        </table>
+        <p style="margin:0"><strong class="profit">Final ≈ +$95,000 → Profit</strong> (under the stated reading). The 8% depreciation rate is not used in the simple Cash Flow Method.</p>
+      </div>
+
+      <!-- Fall 25 -->
+      <div class="problem-box">
+        <div class="term">Fall 2025 · CO4 · 3 marks</div>
+        <p style="margin:0">Initial investment $10,000, plus $4,000 (yr1), plus "$2,000 more than year 1's investment" (yr3) → $6,000 (yr3). Returns $2,000 (yr2), $3,500 (yr3), $4,500 (yr4), $8,000 (yr5). Interest 9%. Use Cash Flow Method to decide whether to invest.</p>
+      </div>
+      <div class="solution-box">
+        <span class="lbl">Solution</span>
+        <table>
+          <tr><th>Year</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          <tr><td>Expense</td><td class="num-cell">10000</td><td class="num-cell">4000</td><td class="num-cell">0</td><td class="num-cell">6000</td><td class="num-cell">0</td><td class="num-cell">0</td></tr>
+          <tr><td>Revenue</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">2000</td><td class="num-cell">3500</td><td class="num-cell">4500</td><td class="num-cell">8000</td></tr>
+          <tr><td>Cash Flow</td><td class="num-cell">(10000)</td><td class="num-cell">(4000)</td><td class="num-cell">2000</td><td class="num-cell">(2500)</td><td class="num-cell">4500</td><td class="num-cell">8000</td></tr>
+          <tr><td>Accumulated</td><td class="num-cell">(10000)</td><td class="num-cell">(14000)</td><td class="num-cell">(12000)</td><td class="num-cell">(14500)</td><td class="num-cell">(10000)</td><td class="num-cell loss">(2000)</td></tr>
+        </table>
+        <p style="margin:0"><strong class="loss">Final = −$2,000 → Loss. Recommendation: do NOT invest in this project.</strong></p>
+        <p style="margin:8px 0 0 0">Notice this is nearly identical in structure to the Spring'25 problem — same investment schedule, only the final year's revenue differs ($9,000 → profit vs $8,000 → loss). Watch the numbers carefully, don't pattern-match from memory.</p>
+      </div>
+    </section>
+
+    <!-- ============ CHEATSHEET ============ -->
+    <section id="cheatsheet">
+      <h2><span class="num">21</span>Cheat Sheet</h2>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Formulas</div>
+          <div class="formula" style="margin:6px 0;">\( \text{Cash Flow}_{yr} = R_{yr} - E_{yr} \)</div>
+          <div class="formula" style="margin:6px 0;">\( PV = \dfrac{FV}{(1+r)^n} \)</div>
+          <div class="formula" style="margin:6px 0;">\( NPV = \sum PV(R) - \sum PV(E) \)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Decision Rules</div>
+          <ul style="margin:0">
+            <li>Final accumulated CF &gt; 0 → Profit</li>
+            <li>Final accumulated CF &lt; 0 → Loss</li>
+            <li>NPV &gt; 0 → Accept · NPV &lt; 0 → Reject</li>
+            <li>Cash Flow Method ≠ NPV — don't discount unless NPV/interest is explicitly asked</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">6 Info-Gathering Tools — One-Line Memory Aid</div>
+        <table>
+          <tr><th>Tool</th><th>Best For</th><th>Biggest Weakness</th></tr>
+          <tr><td>Document Review</td><td>Existing org, initial concept</td><td>Outdated manuals mislead</td></tr>
+          <tr><td>On-Site Observation</td><td>Real, contextual, in-the-moment info</td><td>People act differently when watched</td></tr>
+          <tr><td>Interview</td><td>Complex, unclear, unexplored areas</td><td>Slow, needs a skilled interviewer</td></tr>
+          <tr><td>Questionnaire</td><td>Mass audience, anonymity</td><td>Low response rate, shallow answers</td></tr>
+          <tr><td>JAD</td><td>Group consensus across departments</td><td>Hard to schedule, costly</td></tr>
+          <tr><td>Online</td><td>Benchmarking, setting feature standards</td><td>Reliability varies, not org-specific</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">6 Types of Feasibility — One-Line Memory Aid</div>
+        <p style="margin:0">Economical (cost vs. revenue) · Technical (tech capability) · HR (skilled people) · Behavioral (market acceptance) · Legal (compliance/copyright) · Schedule (realistic deadline)</p>
+      </div>
+    </section>
+
+    <!-- ============ PRACTICE ============ -->
+    <section id="practice">
+      <h2><span class="num">22</span>Practice Problems (Self-Test)</h2>
+      <p>Solve these yourself using the method above, then check your logic against the worked examples in Section 20.</p>
+      <div class="problem-box">
+        <p style="margin:0"><strong>1.</strong> Invest $9,000 (yr0), $2,000 (yr1), $4,000 (yr3). Returns $1,500 (yr1), $3,000 (yr2), $4,500 (yr4), $6,500 (yr5). Find Profit/Loss via the Cash Flow Method.</p>
+      </div>
+      <div class="problem-box">
+        <p style="margin:0"><strong>2.</strong> Capital $15,000 invested at yr0. Cash inflows $4,000, $4,500, $5,000, $6,000 in years 1–4. Interest rate 7%. Find Profit/Loss via the NPV Method.</p>
+      </div>
+      <div class="problem-box">
+        <p style="margin:0"><strong>3.</strong> A university wants to build a new online club-registration portal, still at the idea stage with no existing system. Which information-gathering tool would you pick, and why? Name two other tools you'd rule out and explain why they're weaker fits here.</p>
+      </div>
+      <div class="problem-box">
+        <p style="margin:0"><strong>4.</strong> For a ride-sharing startup scenario, categorize each of the following features into MoSCoW: (a) GPS live tracking, (b) driver-rating export to PDF, (c) dark mode, (d) in-app SOS button.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  Built for CSE 3411 — System Analysis & Design · Content strictly scoped to Requirement Gathering (Slide 3) and Feasibility Analysis (Slide 4) · Sourced from your course slides + Spring'24–Fall'25 midterm papers.
+</footer>
+
+<script>
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    document.getElementById('progress').style.width = scrolled + '%';
+  });
+
+  // Active TOC highlighting
+  const sections = document.querySelectorAll('section, header.hero');
+  const links = document.querySelectorAll('nav.toc a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        links.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  sections.forEach(s => { if (s.id) observer.observe(s); });
+
+  // Close mobile sidebar on link click
+  links.forEach(l => l.addEventListener('click', () => {
+    document.getElementById('sidebar').classList.remove('open');
+  }));
+</script>
+
+</body>
+</html>
