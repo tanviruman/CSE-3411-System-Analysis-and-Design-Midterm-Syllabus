@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE 3411 — System Analysis & Design | Midterm Master Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#d9a441;
+    --gold-deep:#a9781e;
+    --rose:#b3462c;
+    --teal:#3f6b64;
+    --paper:#faf6ec;
+    --card:#fffdf8;
+    --ink:#2a2318;
+    --ink-soft:#5c5346;
+    --line:#e4d9bf;
+    --code-bg:#efe6cd;
+  }
+  html[data-theme="dark"]{
+    --paper:#14110c;
+    --card:#1e1a12;
+    --ink:#f2ead8;
+    --ink-soft:#c9bd9f;
+    --line:#3a3222;
+    --code-bg:#241f14;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'DM Sans',sans-serif;
+    line-height:1.6;
+    transition:background .3s ease,color .3s ease;
+  }
+  h1,h2,h3,h4{font-family:'Instrument Serif',serif;font-weight:400;color:var(--ink);letter-spacing:.2px;}
+  h1{font-size:2.6rem;margin:0;}
+  h2{font-size:1.9rem;border-bottom:2px solid var(--gold);padding-bottom:8px;margin-top:0;}
+  h3{font-size:1.35rem;color:var(--gold-deep);margin-bottom:6px;}
+  h4{font-size:1.1rem;margin:18px 0 6px;color:var(--teal);}
+  code, .mono{font-family:'Fira Code',monospace;font-size:.85em;background:var(--code-bg);padding:1px 6px;border-radius:4px;}
+  a{color:var(--gold-deep);}
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 28px;background:var(--card);border-bottom:1px solid var(--line);
+  }
+  .topbar .brand{font-family:'Instrument Serif',serif;font-size:1.25rem;}
+  .topbar .brand span{color:var(--gold-deep);}
+  .toggle-btn{
+    border:1px solid var(--line);background:transparent;color:var(--ink);
+    padding:6px 14px;border-radius:20px;cursor:pointer;font-family:'DM Sans';font-size:.85rem;
+  }
+  .toggle-btn:hover{border-color:var(--gold);}
+  .layout{display:flex;max-width:1400px;margin:0 auto;}
+  nav.sidebar{
+    width:250px;flex-shrink:0;padding:24px 14px;position:sticky;top:56px;
+    height:calc(100vh - 56px);overflow-y:auto;
+  }
+  nav.sidebar .group-title{
+    text-transform:uppercase;font-size:.7rem;letter-spacing:1.5px;color:var(--gold-deep);
+    margin:18px 0 6px 10px;font-weight:700;
+  }
+  nav.sidebar a{
+    display:block;padding:6px 10px;border-radius:8px;color:var(--ink-soft);
+    text-decoration:none;font-size:.87rem;
+  }
+  nav.sidebar a:hover{background:var(--code-bg);color:var(--ink);}
+  main{flex:1;min-width:0;padding:24px 40px 80px;}
+  .hero{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:32px;margin-bottom:28px;
+  }
+  .hero p.lead{color:var(--ink-soft);font-size:1.05rem;max-width:760px;}
+  .hero .banglish{font-style:italic;color:var(--gold-deep);margin-top:10px;}
+  section{margin-bottom:56px;scroll-margin-top:70px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 26px;margin:18px 0;
+  }
+  .index-card{
+    background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);
+    border-radius:10px;padding:16px 20px;margin:16px 0;
+  }
+  .pitfall{
+    border-left:5px solid var(--rose);background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:14px 20px;margin:16px 0;
+  }
+  .pitfall h4{color:var(--rose);margin-top:0;}
+  .examtip{
+    border-left:5px solid var(--teal);background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:14px 20px;margin:16px 0;
+  }
+  .examtip h4{color:var(--teal);margin-top:0;}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.92rem;}
+  th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--code-bg);font-family:'DM Sans';font-weight:700;}
+  .diagram-wrap{
+    background:var(--paper);border:1px dashed var(--line);border-radius:12px;
+    padding:14px;margin:14px 0;overflow-x:auto;text-align:center;
+  }
+  .diagram-wrap svg{max-width:100%;height:auto;}
+  .diagram-cap{font-size:.82rem;color:var(--ink-soft);margin-top:6px;font-style:italic;}
+  .tag{
+    display:inline-block;background:var(--gold);color:#2a2318;font-weight:700;
+    font-size:.72rem;padding:2px 10px;border-radius:12px;margin-right:6px;
+  }
+  .tag.co1{background:#7fa6c9;}
+  .tag.co2{background:#9bc07f;}
+  .tag.co3{background:var(--gold);}
+  .tag.co4{background:#d98f6b;}
+  .marks{float:right;font-family:'Fira Code';font-size:.8rem;color:var(--ink-soft);}
+  .paper-header{
+    display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+  .qbox{border-top:1px solid var(--line);padding-top:14px;margin-top:14px;}
+  .qbox:first-child{border-top:none;margin-top:0;padding-top:0;}
+  .ans-label{font-weight:700;color:var(--gold-deep);}
+  .steps ol{padding-left:20px;}
+  .steps li{margin-bottom:6px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:1000px){
+    nav.sidebar{display:none;}
+    main{padding:20px;}
+    .grid2{grid-template-columns:1fr;}
+  }
+  .scorebar{
+    display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;
+  }
+  .scorebar div{
+    flex:1;min-width:90px;background:var(--code-bg);border-radius:10px;padding:10px;text-align:center;
+  }
+  .scorebar .num{font-family:'Instrument Serif';font-size:1.6rem;color:var(--gold-deep);}
+  .scorebar .lbl{font-size:.72rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px;}
+  footer{text-align:center;padding:40px;color:var(--ink-soft);font-size:.85rem;}
+  .backtotop{
+    position:fixed;bottom:24px;right:24px;background:var(--gold);color:#2a2318;
+    border:none;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);display:none;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">CSE 3411 <span>· System Analysis &amp; Design</span></div>
+  <button class="toggle-btn" onclick="toggleTheme()">🌓 Dark / Light</button>
+</div>
+
+<div class="layout">
+<nav class="sidebar">
+  <div class="group-title">Start Here</div>
+  <a href="#strategy">Exam Strategy &amp; Pattern</a>
+
+  <div class="group-title">Theory (CO3)</div>
+  <a href="#dfd">1. Data Flow Diagrams</a>
+  <a href="#usecase">2. Use Case Diagrams</a>
+  <a href="#descriptive">3. Use Case Descriptions</a>
+  <a href="#activity">4. Activity &amp; Swimlane</a>
+
+  <div class="group-title">Theory (CO2)</div>
+  <a href="#infogather">5. Information Gathering</a>
+  <a href="#moscow">6. MoSCoW Method</a>
+
+  <div class="group-title">Theory (CO1)</div>
+  <a href="#systems">7. MIS / ES / ERP / CRM / DSS / SaaS</a>
+  <a href="#sdlc">8. SDLC &amp; Prototyping</a>
+
+  <div class="group-title">Theory (CO4)</div>
+  <a href="#feasibility">9. Feasibility &amp; Cash Flow Method</a>
+
+  <div class="group-title">Solved Past Papers</div>
+  <a href="#p241">Spring 2024 — CityGuide Plus</a>
+  <a href="#p242">Summer 2024 — EzyShop</a>
+  <a href="#p243">Fall 2024 — BookBliss</a>
+  <a href="#p251">Spring 2025 — SmartMed</a>
+  <a href="#p252">Summer 2025 — UIU Grade Change</a>
+  <a href="#p253">Fall 2025 — NLN Library</a>
+</nav>
+
+<main>
+  <div class="hero">
+    <h1>System Analysis &amp; Design</h1>
+    <p class="lead">Complete midterm compendium — built directly from your six real question papers (Spring 2024 → Fall 2025). Every recurring topic explained from zero, every actual exam question solved, and every trap the examiners keep re-using flagged in advance.</p>
+    <p class="banglish">Tanvir, eta ekdom scratch dhore banano — DFD/Use Case ki jinis segula theke shuru kore, tomar shob 6 ta paper er proshno solve kore dilam. Exam er age ek baar full porle full marks target kora jabe, InshaAllah.</p>
+  </div>
+
+  <!-- ============ STRATEGY ============ -->
+  <section id="strategy">
+    <h2>Exam Strategy &amp; Question Pattern</h2>
+    <p>Every single one of your six papers follows the <strong>exact same skeleton</strong>. Once you see the pattern, the exam stops being scary — it's the same 5 question types wearing a different scenario costume each trimester.</p>
+    <table>
+      <tr><th>Q#</th><th>What it always is</th><th>CO</th><th>Typical marks</th></tr>
+      <tr><td>Q1</td><td>A scenario → Draw DFD + Use Case Diagram (with include/extend) + one Descriptive Use Case (sometimes swaps in Activity/Swimlane)</td><td class="tag co3">CO3</td><td>12–14</td></tr>
+      <tr><td>Q2</td><td>Same scenario, "pre-launch" → pick ONE information-gathering tool, justify it</td><td class="tag co2">CO2</td><td>5</td></tr>
+      <tr><td>Q3</td><td>Pure theory — software system types (MIS/ES/ERP/CRM/DSS/SaaS) + SDLC</td><td class="tag co1">CO1</td><td>4–5</td></tr>
+      <tr><td>Q4</td><td>Investment/return numbers over several years → Cash Flow Method profit/loss</td><td class="tag co4">CO4</td><td>3–4</td></tr>
+      <tr><td>Q5</td><td>SRS group project — <strong>never answered in the exam itself</strong></td><td class="tag co3">CO3</td><td>—</td></tr>
+    </table>
+    <div class="scorebar">
+      <div><div class="num">~13</div><div class="lbl">marks · Diagrams (Q1)</div></div>
+      <div><div class="num">5</div><div class="lbl">marks · Info Gathering (Q2)</div></div>
+      <div><div class="num">~5</div><div class="lbl">marks · Theory (Q3)</div></div>
+      <div><div class="num">~3.5</div><div class="lbl">marks · Cash Flow (Q4)</div></div>
+    </div>
+    <div class="examtip">
+      <h4>How to spend your 90 minutes</h4>
+      <p>Q1 carries almost half the paper — draw it neatly but don't overthink, a Level-1 DFD with 4–6 processes and a use-case diagram with 5–8 ovals is enough. Spend max 35–40 min there. Q2 and Q3 are pure memory recall — if you know the tables in this guide, they're free marks in 10 minutes each. Save Q4's arithmetic for when your head is calm — one sign error ruins the whole answer, so write every year's cash flow in a small table before discounting anything.</p>
+    </div>
+    <div class="pitfall">
+      <h4>The #1 mistake students make on this paper</h4>
+      <p>Copying the scenario's noun phrases as process/use-case names without translating them into <em>actions</em>. "USER file" is a data store, not a process. "Login" is a use case; "USER database" is not. Examiners deduct marks the moment a DFD process bubble is labelled with a noun instead of a verb + object (e.g. "Authenticate User", not "Authentication").</p>
+    </div>
+  </section>
+
+  <!-- ============ 1. DFD THEORY ============ -->
+  <section id="dfd">
+    <h2>1 · Data Flow Diagrams (DFD)</h2>
+    <p>A DFD shows <strong>how data moves</strong> through a system — who sends it in, what happens to it, where it's stored, what comes out. It is <strong>not</strong> a flowchart: DFDs show data movement, not control logic, loops, or decisions.</p>
+    <h3>The four symbols (memorise these shapes)</h3>
+    <table>
+      <tr><th>Symbol</th><th>Shape</th><th>Meaning</th><th>Naming rule</th></tr>
+      <tr><td>External Entity</td><td>Rectangle</td><td>A person/organisation/system <em>outside</em> the system boundary that sends or receives data (User, Payment Gateway, Pharmacy)</td><td>Noun (a role)</td></tr>
+      <tr><td>Process</td><td>Circle / rounded shape, numbered</td><td>Something the system <em>does</em> to transform data (1.0, 2.0, 3.0 …)</td><td>Verb + Object — "Authenticate User", never "Authentication"</td></tr>
+      <tr><td>Data Store</td><td>Open-ended rectangle (three sides)</td><td>Where data is held at rest — a file/table/database (D1, D2 …)</td><td>Matches the table name given in the scenario</td></tr>
+      <tr><td>Data Flow</td><td>Labelled arrow</td><td>The actual packet of data moving between the above three</td><td>Noun phrase describing the data, e.g. "login credentials", not the process name</td></tr>
+    </table>
+    <h3>Context Diagram vs Level-1 DFD</h3>
+    <p>The <strong>Context Diagram (Level-0)</strong> is the zoomed-out view: ONE process bubble labelled "0 — [System Name]" surrounded only by external entities. The <strong>Level-1 DFD</strong> explodes that single bubble into its 4–7 major sub-processes and introduces the data stores. When your paper just says "Draw the DFD" with no level specified, <strong>draw the Level-1 DFD</strong> — it demonstrates far more understanding and is what's actually being graded.</p>
+    <h3>Golden Rules examiners check</h3>
+    <ul>
+      <li>Every data flow must touch at least one process — data can never flow directly from one external entity to another, or from one data store straight to another.</li>
+      <li>Every process must have at least one input and one output flow (a process that only receives, or only sends, is broken logic).</li>
+      <li>Arrows are labelled with the <em>data</em>, not with a verb ("payment details", not "pays").</li>
+      <li>Processes are numbered sequentially (1.0, 2.0, 3.0…) — don't reuse numbers for sub-processes unless doing a true child-diagram (1.1, 1.2…), which is not expected at this level.</li>
+    </ul>
+    <div class="pitfall">
+      <h4>Common pitfalls</h4>
+      <ul>
+        <li>Drawing decision diamonds inside a DFD — that belongs to activity/flowchart diagrams, never DFDs.</li>
+        <li>Forgetting external actors that only appear implicitly, e.g. a "third-party payment gateway" or "delivery person" mentioned once in the paragraph — examiners deliberately hide 1–2 entities in plain prose.</li>
+        <li>Merging every action into a single giant process — aim for 4 to 7 processes maximum; fewer looks incomplete, more looks unfocused.</li>
+        <li>Missing the automatic/system-triggered actions, e.g. "booking automatically cancelled if unpaid" — this still needs its own process bubble driven by a timer, not a person.</li>
+      </ul>
+    </div>
+    <div class="examtip">
+      <h4>Exam tip</h4>
+      <p>Underline every noun (→ candidate entity/data store) and every verb phrase (→ candidate process) in the scenario paragraph before you draw anything. This 90-second habit prevents you from missing hidden entities and gets you to a correct process list almost mechanically.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. USE CASE THEORY ============ -->
+  <section id="usecase">
+    <h2>2 · Use Case Diagrams</h2>
+    <p>A use case diagram shows <strong>who</strong> (actors) can do <strong>what</strong> (use cases) with the system, drawn inside a labelled system-boundary box.</p>
+    <h3>Building blocks</h3>
+    <table>
+      <tr><th>Element</th><th>Shape</th><th>Notes</th></tr>
+      <tr><td>Actor</td><td>Stick figure</td><td>A role, not a specific person — "Patient" not "Rahim". Can be a system too (e.g. Payment Gateway is a secondary/external actor).</td></tr>
+      <tr><td>Use Case</td><td>Ellipse/oval</td><td>A goal the actor achieves — always a verb phrase: "Book Appointment", never "Appointment".</td></tr>
+      <tr><td>System Boundary</td><td>Rectangle</td><td>Labelled with the system's name; all ovals live inside it, all actors live outside.</td></tr>
+      <tr><td>Association</td><td>Plain line</td><td>Connects an actor to a use case they directly perform.</td></tr>
+    </table>
+    <h3>Include vs Extend — the relationship examiners are actually testing</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>&lt;&lt;include&gt;&gt;</h4>
+        <p><strong>Mandatory.</strong> The base use case <em>cannot complete without</em> the included one — it always happens, every single time. Arrow points <strong>from the base use case to the included use case</strong>.</p>
+        <p class="mono">"Checkout" ──include──&gt; "Make Payment"</p>
+        <p>Used to pull out a step that's common to several use cases, or simply a compulsory sub-step.</p>
+      </div>
+      <div class="card">
+        <h4>&lt;&lt;extend&gt;&gt;</h4>
+        <p><strong>Optional / conditional.</strong> The extending use case only runs sometimes, under a specific condition. Arrow points <strong>from the extension back to the base use case</strong> (opposite direction to include!).</p>
+        <p class="mono">"Auto-Cancel Booking" ──extend──&gt; "Book Ticket"</p>
+        <p>Used for exceptional paths, optional add-ons, or rare/edge-case behaviour.</p>
+      </div>
+    </div>
+    <div class="pitfall">
+      <h4>Common pitfalls</h4>
+      <ul>
+        <li><strong>Arrow direction reversal</strong> is the #1 lost mark. Include arrow starts at the base (the thing that needs the sub-step) and points to the sub-step. Extend arrow starts at the optional add-on and points back to the base it extends.</li>
+        <li>Using "extend" for something that always happens (that's "include"), or "include" for something optional (that's "extend").</li>
+        <li>Not writing the stereotype label — every dashed arrow must say <code>&lt;&lt;include&gt;&gt;</code> or <code>&lt;&lt;extend&gt;&gt;</code> on it, or it just looks like a broken association.</li>
+        <li>Forgetting the rationale sentence when asked ("...explain your rationale") — one line each is enough: "Payment is mandatory to finish a purchase → include. Choosing a different address is optional → extend."</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3. DESCRIPTIVE FORM ============ -->
+  <section id="descriptive">
+    <h2>3 · Use Case Descriptive Form (Fully-Dressed)</h2>
+    <p>This is the written, step-by-step "screenplay" behind one oval in your diagram. Examiners want a fixed template filled in completely — missing a field (even if trivial) costs marks.</p>
+    <table>
+      <tr><th>Field</th><th>What goes here</th></tr>
+      <tr><td>Use Case Name</td><td>Same verb-phrase as in the diagram, e.g. "Purchase Books"</td></tr>
+      <tr><td>Actor(s)</td><td>Primary actor first, then any secondary/supporting actors (e.g. Payment Gateway)</td></tr>
+      <tr><td>Description</td><td>One sentence — the goal of this use case</td></tr>
+      <tr><td>Precondition</td><td>What must be true <em>before</em> this use case can even start (e.g. "User is logged in")</td></tr>
+      <tr><td>Postcondition</td><td>What is true <em>after</em> successful completion (e.g. "Order is recorded, inventory updated")</td></tr>
+      <tr><td>Main / Normal Flow</td><td>Numbered steps, alternating actor-action / system-response, from trigger to success</td></tr>
+      <tr><td>Alternate / Exception Flow</td><td>What happens when something branches or fails (e.g. payment fails, address invalid)</td></tr>
+    </table>
+    <div class="examtip">
+      <h4>Exam tip</h4>
+      <p>Write the main flow as a strict actor↔system ping-pong: "1. Customer clicks Checkout. 2. System verifies inventory. 3. Customer selects payment method. 4. System processes payment via gateway…" This structure alone signals to the examiner that you understand use cases, even before they read the content closely.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. ACTIVITY & SWIMLANE ============ -->
+  <section id="activity">
+    <h2>4 · Activity &amp; Swimlane Diagrams</h2>
+    <p>An <strong>activity diagram</strong> shows the workflow/logic of a process — steps, decisions, and parallel paths. A <strong>swimlane diagram</strong> is the same thing, but split into vertical/horizontal lanes, one per actor/department, so it's instantly clear <em>who</em> does each step.</p>
+    <table>
+      <tr><th>Symbol</th><th>Shape</th><th>Meaning</th></tr>
+      <tr><td>Initial node</td><td>Solid black circle</td><td>Start of the process</td></tr>
+      <tr><td>Action</td><td>Rounded rectangle</td><td>One task/step</td></tr>
+      <tr><td>Decision</td><td>Diamond</td><td>Branch point with labelled Yes/No (or condition) exits</td></tr>
+      <tr><td>Fork/Join</td><td>Thick horizontal/vertical bar</td><td>Splits into or merges parallel activities</td></tr>
+      <tr><td>Final node</td><td>Circle with ring around it</td><td>End of the process</td></tr>
+    </table>
+    <p>Use a <strong>swimlane</strong> whenever the question explicitly mentions multiple roles handing work off to each other (customer → system → admin → delivery person). Use a plain <strong>activity diagram</strong> when only the logic/sequence matters and roles aren't the focus.</p>
+    <div class="pitfall">
+      <h4>Common pitfalls</h4>
+      <ul>
+        <li>Putting an action in the wrong lane — always double check who <em>literally</em> performs that step according to the scenario text.</li>
+        <li>Missing the decision diamond for automatic behaviours like "if payment not completed in time, order is cancelled" — this is a decision node, not skippable.</li>
+        <li>Forgetting the final node, or having multiple loose ends that never terminate.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 5. INFO GATHERING ============ -->
+  <section id="infogather">
+    <h2>5 · Information Gathering Tools <span class="tag co2">CO2</span></h2>
+    <p>These questions always give you a "pre-launch" version of the same scenario and ask you to justify ONE tool. Learn the table below cold — then you just plug in the right scenario details.</p>
+    <table>
+      <tr><th>Tool</th><th>Best when</th><th>Merits</th><th>Demerits</th></tr>
+      <tr><td><strong>Interview</strong></td><td>Few, well-defined stakeholders (managers, admins, specific department heads)</td><td>Deep, flexible, follow-up questions possible; builds rapport; clarifies ambiguity instantly</td><td>Time-consuming; hard to scale to many people; interviewer bias; scheduling conflicts</td></tr>
+      <tr><td><strong>Questionnaire / Survey</strong></td><td>Large, geographically spread, anonymous user base (e.g. general public, customers)</td><td>Reaches many respondents cheaply and fast; anonymity → more honest answers; easy to tabulate quantitatively</td><td>Low response rate; can't clarify a confusing question; poorly-worded questions bias results</td></tr>
+      <tr><td><strong>Observation</strong></td><td>Understanding an existing manual/physical process as it's actually done (not as people say they do it)</td><td>Reveals the real workflow, including informal shortcuts; not filtered by memory or bias</td><td>People behave differently when watched (Hawthorne effect); time-consuming; only shows "what", not "why"</td></tr>
+      <tr><td><strong>Document / Record Analysis</strong></td><td>An existing system/paper process already produces forms, reports, logs</td><td>No scheduling needed; shows exactly what data fields currently exist; historical, objective</td><td>Documents may be outdated or reflect the old process, not future needs; doesn't reveal frustrations</td></tr>
+      <tr><td><strong>JAD (Joint Application Development)</strong></td><td>Complex system touching several departments/units that must agree together</td><td>Gets everyone in one room → faster consensus, conflicts surfaced and resolved immediately</td><td>Expensive and hard to schedule (many senior people at once); a strong personality can dominate the session</td></tr>
+      <tr><td><strong>Prototyping</strong></td><td>Requirements are vague and users "will know it when they see it"</td><td>Concrete visual feedback; catches misunderstandings early, before full build</td><td>Users may fixate on cosmetic UI details instead of core requirements; can create unrealistic expectations of speed</td></tr>
+    </table>
+    <div class="index-card">
+      <h4>The exact answer template (memorise this skeleton)</h4>
+      <ol>
+        <li><strong>Tool chosen:</strong> [Name] — one line why it fits this scenario's user base.</li>
+        <li><strong>Sources of information:</strong> Who exactly you'd approach (list 3–4 concrete roles from the scenario, e.g. "existing bookstore customers, warehouse staff, the payment-gateway partner, competitor bookstore sites").</li>
+        <li><strong>Merits (2):</strong> from the table above, phrased for this scenario.</li>
+        <li><strong>Demerits (2):</strong> from the table above, phrased for this scenario.</li>
+        <li><strong>Expected outcome:</strong> one line — e.g. "a validated feature list and user-priority ranking to guide the SRS."</li>
+      </ol>
+    </div>
+    <div class="pitfall">
+      <h4>Common pitfalls</h4>
+      <ul>
+        <li>Picking Interview for a mass-consumer app (e.g. an e-commerce or tourism app) — with thousands of anonymous future users, Questionnaire almost always scores higher, since Interview doesn't scale.</li>
+        <li>Giving generic merits/demerits copied word-for-word from a textbook instead of tying them to the specific scenario (examiners reward scenario-specific reasoning).</li>
+        <li>When asked to "compare with two other less suitable tools" (see Summer 2025 paper) — don't skip this; it's worth marks and just needs 1 sentence each on why they're weaker here.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 6. MOSCOW ============ -->
+  <section id="moscow">
+    <h2>6 · The MoSCoW Method <span class="tag co2">CO2</span></h2>
+    <p>MoSCoW is a simple technique for <strong>prioritising requirements</strong> when time, budget, or team capacity is limited (very common in Agile/timeboxed projects).</p>
+    <table>
+      <tr><th>Letter</th><th>Category</th><th>Meaning</th></tr>
+      <tr><td><strong>M</strong></td><td>Must have</td><td>Non-negotiable — the system fails without it (e.g. login, payment processing)</td></tr>
+      <tr><td><strong>S</strong></td><td>Should have</td><td>Important but not fatal if delayed — a workaround exists for now</td></tr>
+      <tr><td><strong>C</strong></td><td>Could have</td><td>Nice-to-have — desirable but low-impact if left out (e.g. dark mode)</td></tr>
+      <tr><td><strong>W</strong></td><td>Won't have (this time)</td><td>Explicitly agreed to be out of scope for the current release, to be revisited later</td></tr>
+    </table>
+    <p><strong>Why it's used:</strong> it forces stakeholders to negotiate priority openly instead of everything being labelled "high priority," keeps a project deliverable within a fixed deadline/budget, and creates a shared, unambiguous vocabulary between developers and clients.</p>
+  </section>
+
+  <!-- ============ 7. SOFTWARE SYSTEMS ============ -->
+  <section id="systems">
+    <h2>7 · Types of Software/Information Systems <span class="tag co1">CO1</span></h2>
+    <table>
+      <tr><th>System</th><th>Full form</th><th>Key features</th></tr>
+      <tr><td><strong>MIS</strong></td><td>Management Information System</td><td>Converts raw operational data into <em>summarised, structured reports</em> for middle management; supports routine, structured decision-making; periodic (daily/weekly/monthly) reporting.</td></tr>
+      <tr><td><strong>ES</strong></td><td>Expert System</td><td>Mimics the decision-making of a human domain expert using a <em>knowledge base</em> + <em>inference engine</em> (if-then rules); used for diagnosis/advisory tasks; can explain its reasoning.</td></tr>
+      <tr><td><strong>ERP</strong></td><td>Enterprise Resource Planning</td><td>Integrates <em>all</em> core business functions (finance, HR, inventory, sales, manufacturing) into one unified database/system; eliminates data duplication across departments; organisation-wide scope.</td></tr>
+      <tr><td><strong>CRM</strong></td><td>Customer Relationship Management</td><td>Centralises all customer interaction data (sales, support tickets, marketing history); supports sales pipeline tracking, personalised marketing, and after-sales service.</td></tr>
+      <tr><td><strong>DSS</strong></td><td>Decision Support System</td><td>Helps managers with <em>semi-structured/unstructured</em> decisions using models, "what-if" analysis, and simulations — presents options, doesn't decide for the user.</td></tr>
+      <tr><td><strong>SaaS</strong></td><td>Software as a Service</td><td>Software hosted centrally by a vendor and delivered over the internet on a subscription basis; no local installation; automatic updates; pay-as-you-go.</td></tr>
+    </table>
+    <h3>Head-to-head differences examiners love asking</h3>
+    <table>
+      <tr><th>Pair</th><th>Key difference</th></tr>
+      <tr><td>ERP vs MIS</td><td>ERP <em>integrates operational data across the whole company in one system</em>; MIS <em>summarises data (which may come from many separate systems) into management reports</em>. ERP is about unifying operations; MIS is about reporting on them.</td></tr>
+      <tr><td>ES vs DSS</td><td>No, they don't work the same way. (1) An ES reaches a specific <em>recommendation/conclusion</em> using stored expert rules, acting almost like a human consultant; a DSS instead <em>presents data, models, and scenarios</em> and leaves the final judgement to the human manager. (2) An ES is built around a fixed <strong>knowledge base</strong> of expert rules for a narrow domain; a DSS is built around flexible <strong>models and data analysis tools</strong> for broader, evolving problems.</td></tr>
+      <tr><td>CRM vs ES</td><td>CRM organises and tracks <em>customer relationship data</em> to support sales/marketing/service teams; an ES applies <em>expert reasoning rules</em> to solve a diagnostic/advisory problem. Different purpose entirely — one is a data/relationship hub, the other a reasoning engine.</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 8. SDLC ============ -->
+  <section id="sdlc">
+    <h2>8 · SDLC &amp; the Prototyping Model <span class="tag co1">CO1</span></h2>
+    <h3>The standard SDLC phases</h3>
+    <table>
+      <tr><th>Phase</th><th>Major activities</th></tr>
+      <tr><td>Planning</td><td>Define project scope, feasibility check, schedule, resource/budget estimation</td></tr>
+      <tr><td>Analysis</td><td>Gather &amp; document requirements (interviews/surveys), model current vs proposed process (DFD, use cases), write the SRS</td></tr>
+      <tr><td>Design</td><td>Translate requirements into technical blueprints — database schema, architecture, UI/UX mockups, system design diagrams</td></tr>
+      <tr><td>Implementation</td><td>Actual coding/development of the modules designed in the previous phase</td></tr>
+      <tr><td>Testing</td><td>Unit, integration, system, and user-acceptance testing to find and fix defects before release</td></tr>
+      <tr><td>Deployment</td><td>Releasing the finished, tested system into the live/production environment; user training; data migration from the old system</td></tr>
+      <tr><td>Maintenance</td><td>Ongoing bug fixes, security patches, minor enhancements, and performance monitoring <em>after</em> the system is already live</td></tr>
+    </table>
+    <div class="grid2">
+      <div class="card">
+        <h4>Design vs Deployment vs Maintenance</h4>
+        <p><strong>Design</strong> happens <em>before any code exists</em> — it's about deciding <em>how</em> the system will be built (blueprints, schemas, diagrams). <strong>Deployment</strong> happens <em>once</em>, the moment the finished system goes live for real users (installation, migration, training). <strong>Maintenance</strong> is the <em>continuous, recurring</em> phase after deployment — fixing bugs, patching, and small upgrades for as long as the system is in use.</p>
+      </div>
+      <div class="card">
+        <h4>Effect of a poor Requirement-Gathering phase</h4>
+        <p>Since every later phase (design, coding, testing) is built directly on top of the requirements, an error here is the most expensive to fix later — it can mean the wrong database schema, wasted development effort, features nobody needed, and a final product that gets rejected by users during acceptance testing, forcing costly rework or full project failure.</p>
+      </div>
+    </div>
+    <h3>Prototyping SDLC Model — steps</h3>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrowP" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#a9781e"/></marker>
+        </defs>
+        <g font-family="DM Sans" font-size="12" fill="#2a2318">
+          <rect x="10" y="70" width="115" height="55" rx="10" fill="none" stroke="#a9781e" stroke-width="2"/>
+          <text x="67" y="93" text-anchor="middle">Gather Basic</text><text x="67" y="108" text-anchor="middle">Requirements</text>
+
+          <rect x="155" y="70" width="115" height="55" rx="10" fill="none" stroke="#a9781e" stroke-width="2"/>
+          <text x="212" y="93" text-anchor="middle">Quick</text><text x="212" y="108" text-anchor="middle">Design</text>
+
+          <rect x="300" y="70" width="115" height="55" rx="10" fill="none" stroke="#a9781e" stroke-width="2"/>
+          <text x="357" y="93" text-anchor="middle">Build</text><text x="357" y="108" text-anchor="middle">Prototype</text>
+
+          <rect x="445" y="70" width="115" height="55" rx="10" fill="none" stroke="#a9781e" stroke-width="2"/>
+          <text x="502" y="93" text-anchor="middle">Customer</text><text x="502" y="108" text-anchor="middle">Evaluation</text>
+
+          <rect x="590" y="70" width="150" height="55" rx="10" fill="none" stroke="#a9781e" stroke-width="2"/>
+          <text x="665" y="93" text-anchor="middle">Refine &amp; Engineer</text><text x="665" y="108" text-anchor="middle">Final Product</text>
+
+          <line x1="125" y1="97" x2="153" y2="97" stroke="#a9781e" stroke-width="2" marker-end="url(#arrowP)"/>
+          <line x1="270" y1="97" x2="298" y2="97" stroke="#a9781e" stroke-width="2" marker-end="url(#arrowP)"/>
+          <line x1="415" y1="97" x2="443" y2="97" stroke="#a9781e" stroke-width="2" marker-end="url(#arrowP)"/>
+          <line x1="560" y1="97" x2="588" y2="97" stroke="#a9781e" stroke-width="2" marker-end="url(#arrowP)"/>
+
+          <path d="M502,70 C502,20 357,20 357,68" fill="none" stroke="#b3462c" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowP)"/>
+          <text x="430" y="18" text-anchor="middle" fill="#b3462c">loop until customer is satisfied</text>
+        </g>
+      </svg>
+      <div class="diagram-cap">Fig. Prototyping Model — repeats the refine loop (dashed) until the customer approves, then proceeds to build the final engineered product.</div>
+    </div>
+    <ol>
+      <li><strong>Gather basic requirements</strong> — enough to sketch something, not full detail.</li>
+      <li><strong>Quick design</strong> — a fast, partial design focused on what will be visible to the user.</li>
+      <li><strong>Build the prototype</strong> — a working mock-up, often UI-only.</li>
+      <li><strong>Customer evaluation</strong> — user tries the prototype and gives feedback.</li>
+      <li><strong>Refine</strong> — loop back to quick design/build until the customer is satisfied.</li>
+      <li><strong>Engineer the final product</strong> — once approved, build the real, complete system.</li>
+    </ol>
+  </section>
+
+  <!-- ============ 9. FEASIBILITY & CASH FLOW ============ -->
+  <section id="feasibility">
+    <h2>9 · Feasibility Analysis &amp; the Cash Flow Method <span class="tag co4">CO4</span></h2>
+    <h3>What is Feasibility Analysis?</h3>
+    <p>A study conducted early in a project to judge whether it is <strong>worth pursuing</strong>, across several dimensions:</p>
+    <ul>
+      <li><strong>Technical</strong> — can it be built with available technology/skills?</li>
+      <li><strong>Economic</strong> — do the financial benefits outweigh the costs? (this is where Cash Flow Method fits in)</li>
+      <li><strong>Operational</strong> — will the organisation actually be able to use/run it day-to-day?</li>
+      <li><strong>Schedule</strong> — can it be finished in the required time?</li>
+      <li><strong>Legal</strong> — does it comply with laws/regulations?</li>
+    </ul>
+    <h3>Cash Flow Method — the exact procedure used in every one of your papers</h3>
+    <div class="index-card">
+      <ol>
+        <li>List every cash <strong>outflow</strong> (investments — negative) and <strong>inflow</strong> (returns — positive) against the year it happens. Combine same-year outflow and inflow into one <em>net cash flow</em> for that year.</li>
+        <li>Discount every year's net cash flow back to today's value (<strong>Present Value</strong>) using:
+          <p style="text-align:center;font-family:'Fira Code';font-size:1.05rem;margin:10px 0;">PV = CF ÷ (1 + r)<sup>n</sup></p>
+          where <code>CF</code> = that year's net cash flow, <code>r</code> = interest/inflation rate, <code>n</code> = number of years from now.</li>
+        <li>Sum <strong>all</strong> the present values (year 0 through the final year).</li>
+        <li>If the total is <strong>positive → Profit</strong>. If <strong>negative → Loss</strong>.</li>
+      </ol>
+    </div>
+    <div class="pitfall">
+      <h4>Common pitfalls (these lose the most marks in Q4)</h4>
+      <ul>
+        <li><strong>Forgetting to discount investments too</strong> — students often discount only the returns and treat investments at face value. Every cash flow, in or out, gets divided by (1+r)^n.</li>
+        <li><strong>Year-0 investment should NOT be discounted</strong> — (1+r)^0 = 1, so it stays at face value; only investments/returns happening in year 1 onward get discounted.</li>
+        <li>Sign errors — always write investments as negative and returns as positive in your working table before you touch a calculator.</li>
+        <li>Using the wrong exponent — "after 2 years" means n = 2, not n = 1 or n = 3. Double-check every year label against the scenario text.</li>
+        <li>If a question asks for a <em>target ROI</em> (e.g. "revenue needed for 5% return"), remember: <strong>Required Total PV Inflow = (1 + ROI%) × Total PV Outflow</strong>. Whatever shortfall remains after your known inflows is the extra PV still needed — convert that PV back to a future value in the target year using PV × (1+r)<sup>n</sup>.</li>
+      </ul>
+    </div>
+    <div class="examtip">
+      <h4>Exam tip — always show this table first</h4>
+      <table>
+        <tr><th>Year</th><th>Outflow</th><th>Inflow</th><th>Net CF</th><th>Discount factor (1+r)^n</th><th>PV</th></tr>
+        <tr><td>0</td><td>...</td><td>...</td><td>...</td><td>1.000</td><td>...</td></tr>
+        <tr><td>1</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+      </table>
+      <p>Even a small arithmetic slip only costs 0.5–1 mark if the table/method is fully correct — examiners grade method heavily on these questions.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ================  SOLVED PAST PAPERS  ======================= -->
+  <!-- ============================================================ -->
+
+  <h2 style="margin-top:60px;">📄 Fully Solved Past Papers</h2>
+  <p style="color:var(--ink-soft);">Every question below is answered directly against the exact scenario text from your uploaded papers. Diagrams are simplified but exam-complete — redraw them by hand the same way in your script.</p>
+
+  <!-- ============ PAPER 241 ============ -->
+  <section id="p241">
+    <div class="card">
+    <div class="paper-header"><h3>Spring 2024 (241) — CityGuide Plus</h3><span class="marks">30 marks · 1hr30</span></div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1a. Draw the DFD.</span> <span class="marks">[4]</span></p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2a2318"/></marker></defs>
+          <g font-family="DM Sans" font-size="11.5" fill="#2a2318">
+            <rect x="20" y="150" width="90" height="46" fill="none" stroke="#3f6b64" stroke-width="2"/>
+            <text x="65" y="177" text-anchor="middle">User</text>
+
+            <rect x="640" y="60" width="120" height="46" fill="none" stroke="#3f6b64" stroke-width="2"/>
+            <text x="700" y="82" text-anchor="middle">Third-Party</text><text x="700" y="96" text-anchor="middle">Ticketing Svc</text>
+
+            <circle cx="220" cy="90" r="42" fill="none" stroke="#a9781e" stroke-width="2"/>
+            <text x="220" y="86" text-anchor="middle">1.0 Authenticate</text><text x="220" y="99" text-anchor="middle">User</text>
+
+            <circle cx="380" cy="90" r="42" fill="none" stroke="#a9781e" stroke-width="2"/>
+            <text x="380" y="86" text-anchor="middle">2.0 Search &amp;</text><text x="380" y="99" text-anchor="middle">Browse Locations</text>
+
+            <circle cx="220" cy="240" r="42" fill="none" stroke="#a9781e" stroke-width="2"/>
+            <text x="220" y="236" text-anchor="middle">3.0 Manage</text><text x="220" y="249" text-anchor="middle">Itinerary/Notify</text>
+
+            <circle cx="440" cy="260" r="46" fill="none" stroke="#a9781e" stroke-width="2"/>
+            <text x="440" y="252" text-anchor="middle">4.0 Book &amp; Pay</text><text x="440" y="265" text-anchor="middle">for Event</text><text x="440" y="278" text-anchor="middle">Ticket</text>
+
+            <path d="M660,330 L620,330 L620,370 L660,370" fill="none" stroke="#3f6b64" stroke-width="2"/>
+            <text x="700" y="345" text-anchor="middle">D1</text><text x="700" y="360" text-anchor="middle">USER</text>
+            <path d="M400,330 L360,330 L360,370 L400,370" fill="none" stroke="#3f6b64" stroke-width="2"/>
+            <text x="440" y="345" text-anchor="middle">D2</text><text x="440" y="360" text-anchor="middle">LOCATION</text>
+            <path d="M660,190 L620,190 L620,230 L660,230" fill="none" stroke="#3f6b64" stroke-width="2"/>
+            <text x="700" y="205" text-anchor="middle">D3</text><text x="700" y="220" text-anchor="middle">EVENT_TICKET</text>
+
+            <line x1="110" y1="160" x2="182" y2="105" stroke="#2a2318" marker-end="url(#a1)"/>
+            <text x="130" y="140">login</text>
+            <line x1="238" y1="130" x2="222" y2="200" stroke="#2a2318" marker-end="url(#a1)"/>
+            <text x="182" y="170" font-size="10">auth check</text>
+            <line x1="222" y1="200" x2="620" y2="345" stroke="#2a2318" marker-end="url(#a1)"/>
+            <text x="330" y="290" font-size="10">verify credentials</text>
+
+            <line x1="262" y1="90" x2="338" y2="90" stroke="#2a2318" marker-end="url(#a1)"/>
+            <text x="290" y="82" font-size="10">query</text>
+            <line x1="380" y1="132" x2="400" y2="330" stroke="#2a2318" marker-end="url(#a1)"/>
+            <text x="384" y="230" font-size="10">read/write</text>
+            <line x1="110" y1="175" x2="180" y2="220" stroke="#2a2318" marker-end="url(#a1)"/>
+            <text x="120" y="210" font-size="10">favorites</text>
+
+            <line x1="262" y1="240" x2="398" y2="255" stroke="#2a2318" marker-end="url(#a1)"/>
+            <text x="300" y="235" font-size="10">book event</text>
+            <line x1="110" y1="185" x2="398" y2="270" stroke="#2a2318" marker-end="url(#a1)"/>
+            <text x="200" y="330" font-size="10">booking request</text>
+            <line x1="486" y1="240" x2="640" y2="100" stroke="#2a2318" marker-end="url(#a1)"/>
+            <text x="560" y="160" font-size="10">booking &amp; payment info</text>
+            <line x1="640" y1="90" x2="486" y2="250" stroke="#2a2318" marker-end="url(#a1)"/>
+            <text x="600" y="200" font-size="10">confirmation</text>
+            <line x1="440" y1="214" x2="620" y2="210" stroke="#2a2318" marker-end="url(#a1)"/>
+            <line x1="440" y1="306" x2="110" y2="185" stroke="#2a2318" marker-end="url(#a1)"/>
+            <text x="200" y="300" font-size="10">receipt</text>
+          </g>
+        </svg>
+        <div class="diagram-cap">Level-1 DFD — CityGuide Plus (4 processes, 3 data stores, 2 external entities)</div>
+      </div>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1b. Use Case Diagram (with extend/include).</span> <span class="marks">[4]</span></p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2a2318"/></marker></defs>
+          <g font-family="DM Sans" font-size="11.5" fill="#2a2318">
+            <rect x="130" y="20" width="480" height="330" fill="none" stroke="#a9781e" stroke-width="2" rx="8"/>
+            <text x="370" y="40" text-anchor="middle" font-weight="700">CityGuide Plus</text>
+
+            <g transform="translate(50,150)"><circle r="9" fill="none" stroke="#2a2318"/><line x1="0" y1="9" x2="0" y2="35"/><line x1="-13" y1="17" x2="13" y2="17"/><line x1="0" y1="35" x2="-11" y2="58"/><line x1="0" y1="35" x2="11" y2="58"/><text x="0" y="74" text-anchor="middle">User</text></g>
+            <g transform="translate(650,220)"><circle r="9" fill="none" stroke="#2a2318"/><line x1="0" y1="9" x2="0" y2="35"/><line x1="-13" y1="17" x2="13" y2="17"/><line x1="0" y1="35" x2="-11" y2="58"/><line x1="0" y1="35" x2="11" y2="58"/><text x="0" y="74" text-anchor="middle" font-size="10">Ticketing Svc</text></g>
+
+            <ellipse cx="230" cy="60" rx="70" ry="24" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="230" y="64" text-anchor="middle">Register / Login</text>
+            <ellipse cx="230" cy="120" rx="80" ry="24" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="230" y="124" text-anchor="middle">Search Attractions</text>
+            <ellipse cx="230" cy="180" rx="80" ry="24" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="230" y="184" text-anchor="middle">Customize Itinerary</text>
+            <ellipse cx="440" cy="180" rx="80" ry="24" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="440" y="184" text-anchor="middle">Book Event Ticket</text>
+            <ellipse cx="440" cy="250" rx="75" ry="24" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="440" y="254" text-anchor="middle">Make Payment</text>
+            <ellipse cx="440" cy="315" rx="90" ry="24" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="440" y="319" text-anchor="middle">Auto-Cancel Booking</text>
+
+            <line x1="70" y1="150" x2="165" y2="65" stroke="#2a2318"/>
+            <line x1="70" y1="150" x2="155" y2="122" stroke="#2a2318"/>
+            <line x1="70" y1="150" x2="155" y2="178" stroke="#2a2318"/>
+            <line x1="70" y1="150" x2="365" y2="182" stroke="#2a2318"/>
+            <line x1="630" y1="220" x2="510" y2="200" stroke="#2a2318"/>
+
+            <line x1="440" y1="204" x2="440" y2="226" stroke="#b3462c" stroke-dasharray="4 3" marker-end="url(#a2)"/>
+            <text x="452" y="218" fill="#b3462c" font-size="10">&lt;&lt;include&gt;&gt;</text>
+
+            <path d="M440,291 C440,300 440,300 440,291" />
+            <line x1="440" y1="291" x2="440" y2="274" stroke="#b3462c" stroke-dasharray="4 3" marker-end="url(#a2)"/>
+            <text x="452" y="285" fill="#b3462c" font-size="10">&lt;&lt;extend&gt;&gt;</text>
+          </g>
+        </svg>
+        <div class="diagram-cap">Include: "Book Event Ticket" → "Make Payment" (mandatory step). Extend: "Auto-Cancel Booking" ⇢ "Make Payment" (only triggers if payment isn't completed in time).</div>
+      </div>
+      <p><em>Rationale:</em> Payment is compulsory to finish a booking, so it's <strong>include</strong>d. Cancellation only happens conditionally (non-payment within the deadline), so it <strong>extend</strong>s the payment step.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1c. Descriptive form of "Book Event Ticket".</span> <span class="marks">[4]</span></p>
+      <table>
+        <tr><th>Field</th><th>Detail</th></tr>
+        <tr><td>Use Case</td><td>Book Event Ticket</td></tr>
+        <tr><td>Actors</td><td>User (primary), Third-Party Ticketing Service (secondary)</td></tr>
+        <tr><td>Precondition</td><td>User is logged in and viewing an ongoing event notification</td></tr>
+        <tr><td>Postcondition</td><td>EVENT_TICKET database updated; confirmation receipt sent to user</td></tr>
+        <tr><td>Main Flow</td><td>1. User selects an event to attend.<br>2. System requests ticket availability from the third-party ticketing service.<br>3. User confirms the booking.<br>4. System updates EVENT_TICKET database.<br>5. System sends a confirmation receipt with payment details.<br>6. User completes payment through designated channel.</td></tr>
+        <tr><td>Alternate Flow</td><td>3a. If payment is not completed within the specified timeframe, system automatically cancels the booking and notifies the user.</td></tr>
+      </table>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q2. Information gathering tool (pre-launch).</span> <span class="marks">[5]</span></p>
+      <p><strong>Tool chosen:</strong> Questionnaire/Survey — CityGuide Plus targets a broad, anonymous mix of locals and tourists, so a scalable tool beats one-on-one methods.</p>
+      <p><strong>Sources of information:</strong> potential tourist and local users (via social media/tourism forums), existing city-guide app reviews, local restaurant/attraction owners, the event-ticketing partner.</p>
+      <p><strong>Merits:</strong> reaches a geographically diverse tourist + local audience cheaply; anonymous responses reveal honest feature preferences.</p>
+      <p><strong>Demerits:</strong> tourists may not respond before their trip ends (low response window); can't clarify a confusing question on the spot.</p>
+      <p><strong>Expected outcome:</strong> a ranked list of most-wanted features (e.g. itinerary planning vs event booking) to prioritise for launch.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q3a. Key features of MIS and ES.</span> <span class="marks">[2]</span></p>
+      <p><strong>MIS:</strong> converts operational data into structured, periodic reports for management; supports routine, structured decisions.<br><strong>ES:</strong> uses a knowledge base + inference engine to mimic expert decision-making; provides diagnostic/advisory recommendations with explanations.</p>
+      <p><span class="ans-label">Q3b. Prototyping SDLC steps.</span> <span class="marks">[3]</span> — see the diagram &amp; 6 steps in <a href="#sdlc">Theory §8</a>.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q4. Cash Flow Method — Profit/Loss.</span> <span class="marks">[3]</span></p>
+      <p>Investment: $8,000 (yr0), +$3,000 (yr2), +$5,000 (yr4). Returns: $1,200 (yr2), $2,500 (yr3), $4,000 (yr4), $7,000 (yr5). Rate = 8%.</p>
+      <table>
+        <tr><th>Year</th><th>Outflow</th><th>Inflow</th><th>Net CF</th><th>(1.08)^n</th><th>PV</th></tr>
+        <tr><td>0</td><td>8000</td><td>—</td><td>−8000</td><td>1.0000</td><td>−8000.00</td></tr>
+        <tr><td>2</td><td>3000</td><td>1200</td><td>−1800</td><td>1.1664</td><td>−1543.21</td></tr>
+        <tr><td>3</td><td>—</td><td>2500</td><td>+2500</td><td>1.2597</td><td>+1984.60</td></tr>
+        <tr><td>4</td><td>5000</td><td>4000</td><td>−1000</td><td>1.3605</td><td>−735.03</td></tr>
+        <tr><td>5</td><td>—</td><td>7000</td><td>+7000</td><td>1.4693</td><td>+4764.08</td></tr>
+      </table>
+      <p><strong>Net Present Value = −$3,529.56 → LOSS of approximately $3,530.</strong></p>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ PAPER 242 ============ -->
+  <section id="p242">
+    <div class="card">
+    <div class="paper-header"><h3>Summer 2024 (242) — EzyShop Online <em>(Assignment format — same DFD/UseCase/Activity skills)</em></h3><span class="marks">10 marks</span></div>
+
+    <div class="qbox">
+      <p><span class="ans-label">a. DFD.</span> <span class="marks">[3]</span></p>
+      <p><strong>External Entities:</strong> Customer, Vendor, Payment Gateway.<br>
+      <strong>Processes:</strong> 1.0 Register/Authenticate User (lock after 3 fails) · 2.0 Search &amp; Browse Products · 3.0 Manage Shopping Cart · 4.0 Checkout &amp; Process Payment · 5.0 Generate &amp; Update Order · 6.0 Vendor Portal (list products / view analytics).<br>
+      <strong>Data Stores:</strong> D1 USER · D2 PRODUCT_CATALOG · D3 SHOPPING_CART · D4 INVENTORY · D5 ORDER.</p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2a2318"/></marker></defs>
+          <g font-family="DM Sans" font-size="11" fill="#2a2318">
+            <rect x="15" y="120" width="90" height="44" fill="none" stroke="#3f6b64" stroke-width="2"/><text x="60" y="146" text-anchor="middle">Customer</text>
+            <rect x="15" y="10" width="90" height="44" fill="none" stroke="#3f6b64" stroke-width="2"/><text x="60" y="36" text-anchor="middle">Vendor</text>
+            <rect x="640" y="120" width="105" height="44" fill="none" stroke="#3f6b64" stroke-width="2"/><text x="692" y="146" text-anchor="middle">Payment</text><text x="692" y="158" text-anchor="middle">Gateway</text>
+
+            <circle cx="200" cy="60" r="38" fill="none" stroke="#a9781e" stroke-width="2"/><text x="200" y="57" text-anchor="middle" font-size="10">1.0 Auth</text><text x="200" y="69" text-anchor="middle" font-size="10">User</text>
+            <circle cx="320" cy="60" r="38" fill="none" stroke="#a9781e" stroke-width="2"/><text x="320" y="57" text-anchor="middle" font-size="10">2.0 Search</text><text x="320" y="69" text-anchor="middle" font-size="10">Products</text>
+            <circle cx="200" cy="170" r="38" fill="none" stroke="#a9781e" stroke-width="2"/><text x="200" y="167" text-anchor="middle" font-size="10">3.0 Manage</text><text x="200" y="179" text-anchor="middle" font-size="10">Cart</text>
+            <circle cx="320" cy="170" r="42" fill="none" stroke="#a9781e" stroke-width="2"/><text x="320" y="164" text-anchor="middle" font-size="10">4.0 Checkout &amp;</text><text x="320" y="176" text-anchor="middle" font-size="10">Payment</text>
+            <circle cx="460" cy="170" r="42" fill="none" stroke="#a9781e" stroke-width="2"/><text x="460" y="164" text-anchor="middle" font-size="10">5.0 Manage</text><text x="460" y="176" text-anchor="middle" font-size="10">Order</text>
+            <circle cx="200" cy="270" r="38" fill="none" stroke="#a9781e" stroke-width="2"/><text x="200" y="264" text-anchor="middle" font-size="10">6.0 Vendor</text><text x="200" y="276" text-anchor="middle" font-size="10">Portal</text>
+
+            <path d="M480,20 L440,20 L440,55 L480,55" fill="none" stroke="#3f6b64" stroke-width="1.8"/><text x="510" y="42" font-size="10">D1 USER</text>
+            <path d="M480,80 L440,80 L440,115 L480,115" fill="none" stroke="#3f6b64" stroke-width="1.8"/><text x="530" y="102" font-size="10">D2 PRODUCT_CATALOG</text>
+            <path d="M300,225 L260,225 L260,260 L300,260" fill="none" stroke="#3f6b64" stroke-width="1.8"/><text x="330" y="247" font-size="10">D3 SHOPPING_CART</text>
+            <path d="M600,140 L560,140 L560,175 L600,175" fill="none" stroke="#3f6b64" stroke-width="1.8"/><text x="630" y="162" font-size="10">D4 INVENTORY</text>
+            <path d="M600,215 L560,215 L560,250 L600,250" fill="none" stroke="#3f6b64" stroke-width="1.8"/><text x="620" y="237" font-size="10">D5 ORDER</text>
+
+            <line x1="105" y1="130" x2="170" y2="75" stroke="#2a2318" marker-end="url(#a3)"/>
+            <line x1="238" y1="60" x2="282" y2="60" stroke="#2a2318" marker-end="url(#a3)"/>
+            <line x1="105" y1="150" x2="165" y2="175" stroke="#2a2318" marker-end="url(#a3)"/>
+            <line x1="238" y1="170" x2="282" y2="170" stroke="#2a2318" marker-end="url(#a3)"/>
+            <line x1="362" y1="170" x2="418" y2="170" stroke="#2a2318" marker-end="url(#a3)"/>
+            <line x1="502" y1="160" x2="640" y2="140" stroke="#2a2318" marker-end="url(#a3)"/>
+            <line x1="640" y1="150" x2="502" y2="180" stroke="#2a2318" marker-end="url(#a3)"/>
+            <line x1="105" y1="30" x2="200" y2="255" stroke="#2a2318" marker-end="url(#a3)"/>
+          </g>
+        </svg>
+        <div class="diagram-cap">Level-1 DFD — EzyShop Online</div>
+      </div>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">b. Use Case Diagram + Descriptive Form.</span> <span class="marks">[4]</span></p>
+      <p><strong>Actors:</strong> Customer, Vendor, Payment Gateway (secondary).<br>
+      <strong>Use cases:</strong> Register/Login, Search Product, Add to Cart, Checkout, Make Payment, List Product (vendor), View Sales Analytics (vendor), Account Lockout.<br>
+      <strong>Include:</strong> "Checkout" ──include──&gt; "Make Payment" (payment is a mandatory sub-step of checkout).<br>
+      <strong>Extend:</strong> "Account Lockout" ──extend──&gt; "Login" (only triggers conditionally, after 3 failed attempts).</p>
+      <table>
+        <tr><th>Field</th><th>Detail</th></tr>
+        <tr><td>Use Case</td><td>Checkout</td></tr>
+        <tr><td>Actors</td><td>Customer (primary), Payment Gateway (secondary)</td></tr>
+        <tr><td>Precondition</td><td>Customer is logged in with at least one item in the shopping cart</td></tr>
+        <tr><td>Postcondition</td><td>Order confirmed; INVENTORY and ORDER databases updated; confirmation email sent</td></tr>
+        <tr><td>Main Flow</td><td>1. Customer proceeds to checkout.<br>2. System verifies product availability in INVENTORY.<br>3. System calculates total cost (taxes + shipping).<br>4. Customer selects a payment method.<br>5. System processes payment via Payment Gateway.<br>6. System generates order confirmation and updates INVENTORY/ORDER.<br>7. System emails confirmation with delivery estimate.</td></tr>
+        <tr><td>Alternate Flow</td><td>5a. If payment is not completed within the timeframe, order is auto-cancelled and items are returned to inventory.</td></tr>
+      </table>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">c. Activity &amp; Swimlane Diagram (Checkout).</span> <span class="marks">[3]</span></p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2a2318"/></marker></defs>
+          <g font-family="DM Sans" font-size="10.5" fill="#2a2318">
+            <line x1="150" y1="10" x2="150" y2="250" stroke="var(--line)" stroke-width="1"/>
+            <line x1="420" y1="10" x2="420" y2="250" stroke="var(--line)" stroke-width="1"/>
+            <text x="75" y="24" text-anchor="middle" font-weight="700">Customer</text>
+            <text x="285" y="24" text-anchor="middle" font-weight="700">System</text>
+            <text x="570" y="24" text-anchor="middle" font-weight="700">Payment Gateway</text>
+
+            <circle cx="75" cy="45" r="7" fill="#2a2318"/>
+            <rect x="25" y="65" width="100" height="34" rx="8" fill="none" stroke="#a9781e"/><text x="75" y="86" text-anchor="middle">Click Checkout</text>
+            <rect x="235" y="65" width="100" height="34" rx="8" fill="none" stroke="#a9781e"/><text x="285" y="86" text-anchor="middle">Verify Inventory</text>
+            <rect x="235" y="115" width="100" height="34" rx="8" fill="none" stroke="#a9781e"/><text x="285" y="136" text-anchor="middle">Calc Total</text>
+            <rect x="25" y="115" width="100" height="34" rx="8" fill="none" stroke="#a9781e"/><text x="75" y="130" text-anchor="middle">Select Payment</text><text x="75" y="142" text-anchor="middle">Method</text>
+            <rect x="510" y="115" width="120" height="34" rx="8" fill="none" stroke="#a9781e"/><text x="570" y="136" text-anchor="middle">Process Payment</text>
+            <polygon points="285,170 315,190 285,210 255,190" fill="none" stroke="#b3462c"/><text x="285" y="194" text-anchor="middle" font-size="9">Success?</text>
+            <rect x="235" y="222" width="100" height="30" rx="8" fill="none" stroke="#a9781e"/><text x="285" y="241" text-anchor="middle" font-size="9">Confirm Order</text>
+            <rect x="25" y="222" width="100" height="30" rx="8" fill="none" stroke="#a9781e"/><text x="75" y="238" text-anchor="middle" font-size="9">Order Cancelled</text>
+
+            <line x1="75" y1="52" x2="75" y2="63" stroke="#2a2318" marker-end="url(#a4)"/>
+            <line x1="75" y1="99" x2="285" y2="63" stroke="#2a2318" marker-end="url(#a4)"/>
+            <line x1="285" y1="99" x2="285" y2="113" stroke="#2a2318" marker-end="url(#a4)"/>
+            <line x1="285" y1="149" x2="75" y2="113" stroke="#2a2318" marker-end="url(#a4)"/>
+            <line x1="125" y1="132" x2="285" y2="170" stroke="#2a2318" marker-end="url(#a4)"/>
+            <line x1="335" y1="190" x2="508" y2="132" stroke="#2a2318" marker-end="url(#a4)"/>
+            <line x1="510" y1="140" x2="315" y2="185" stroke="#2a2318" marker-end="url(#a4)"/>
+            <line x1="285" y1="210" x2="285" y2="220" stroke="#2a2318" marker-end="url(#a4)"/><text x="300" y="217" font-size="9">Yes</text>
+            <line x1="260" y1="200" x2="75" y2="220" stroke="#2a2318" marker-end="url(#a4)"/><text x="150" y="215" font-size="9">No/timeout</text>
+          </g>
+        </svg>
+        <div class="diagram-cap">Swimlane — Customer / System / Payment Gateway checkout flow</div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ PAPER 243 ============ -->
+  <section id="p243">
+    <div class="card">
+    <div class="paper-header"><h3>Fall 2024 (243) — BookBliss</h3><span class="marks">30 marks · 1hr30</span></div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1a. Actors, main use cases, Use Case Diagram (include + extend + rationale).</span> <span class="marks">[3]</span></p>
+      <p><strong>Primary actors:</strong> Customer, Administrator, Delivery Person. <strong>Secondary:</strong> Payment Gateway.<br>
+      <strong>Main use cases:</strong> Browse Categories, Login, Add to Cart, Purchase Books, Make Payment, Choose Shipping Address, Generate Shipping Label, Deliver Order.</p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a5" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2a2318"/></marker></defs>
+          <g font-family="DM Sans" font-size="11" fill="#2a2318">
+            <rect x="130" y="15" width="480" height="320" fill="none" stroke="#a9781e" stroke-width="2" rx="8"/>
+            <text x="370" y="34" text-anchor="middle" font-weight="700">BookBliss</text>
+
+            <g transform="translate(50,130)"><circle r="9" fill="none" stroke="#2a2318"/><line x1="0" y1="9" x2="0" y2="35"/><line x1="-13" y1="17" x2="13" y2="17"/><line x1="0" y1="35" x2="-11" y2="58"/><line x1="0" y1="35" x2="11" y2="58"/><text x="0" y="74" text-anchor="middle">Customer</text></g>
+            <g transform="translate(650,90)"><circle r="9" fill="none" stroke="#2a2318"/><line x1="0" y1="9" x2="0" y2="35"/><line x1="-13" y1="17" x2="13" y2="17"/><line x1="0" y1="35" x2="-11" y2="58"/><line x1="0" y1="35" x2="11" y2="58"/><text x="0" y="74" text-anchor="middle" font-size="9">Admin</text></g>
+            <g transform="translate(650,300)"><circle r="9" fill="none" stroke="#2a2318"/><line x1="0" y1="9" x2="0" y2="35"/><line x1="-13" y1="17" x2="13" y2="17"/><line x1="0" y1="35" x2="-11" y2="58"/><line x1="0" y1="35" x2="11" y2="58"/><text x="0" y="10" text-anchor="middle" font-size="8">Delivery</text></g>
+
+            <ellipse cx="230" cy="50" rx="70" ry="22" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="230" y="54" text-anchor="middle" font-size="10">Browse Categories</text>
+            <ellipse cx="230" cy="105" rx="55" ry="22" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="230" y="109" text-anchor="middle" font-size="10">Login</text>
+            <ellipse cx="230" cy="160" rx="80" ry="22" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="230" y="164" text-anchor="middle" font-size="10">Purchase Books</text>
+            <ellipse cx="420" cy="160" rx="70" ry="22" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="420" y="164" text-anchor="middle" font-size="10">Make Payment</text>
+            <ellipse cx="420" cy="220" rx="90" ry="22" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="420" y="224" text-anchor="middle" font-size="9">Choose Ship Address</text>
+            <ellipse cx="420" cy="280" rx="90" ry="22" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="420" y="284" text-anchor="middle" font-size="9">Generate Ship Label</text>
+            <ellipse cx="230" cy="300" rx="80" ry="22" fill="none" stroke="#3f6b64" stroke-width="1.7"/><text x="230" y="304" text-anchor="middle" font-size="9">Deliver Order</text>
+
+            <line x1="70" y1="130" x2="165" y2="55" stroke="#2a2318"/>
+            <line x1="70" y1="130" x2="180" y2="108" stroke="#2a2318"/>
+            <line x1="70" y1="130" x2="155" y2="158" stroke="#2a2318"/>
+            <line x1="630" y1="95" x2="500" y2="278" stroke="#2a2318"/>
+            <line x1="630" y1="290" x2="290" y2="298" stroke="#2a2318"/>
+
+            <line x1="300" y1="160" x2="352" y2="160" stroke="#b3462c" stroke-dasharray="4 3" marker-end="url(#a5)"/><text x="308" y="150" fill="#b3462c" font-size="9">&lt;&lt;include&gt;&gt;</text>
+            <line x1="420" y1="200" x2="420" y2="182" stroke="#b3462c" stroke-dasharray="4 3" marker-end="url(#a5)"/><text x="428" y="196" fill="#b3462c" font-size="9">&lt;&lt;extend&gt;&gt;</text>
+          </g>
+        </svg>
+        <div class="diagram-cap">Include: "Purchase Books" → "Make Payment" (always required). Extend: "Choose Different Ship Address" ⇢ "Purchase Books" (only if the user opts to change it).</div>
+      </div>
+      <p><em>Rationale:</em> Payment is a compulsory step of every purchase — that's <strong>include</strong>. Choosing a different shipping address is explicitly described as optional ("has the option to") — that's <strong>extend</strong>.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1b. Descriptive form of "Purchase Books".</span> <span class="marks">[3]</span></p>
+      <table>
+        <tr><th>Field</th><th>Detail</th></tr>
+        <tr><td>Actors</td><td>Customer (primary), Payment Gateway (secondary)</td></tr>
+        <tr><td>Precondition</td><td>Customer has logged in and added desired books to the cart</td></tr>
+        <tr><td>Postcondition</td><td>Order recorded in Orders table; Inventory quantity reduced</td></tr>
+        <tr><td>Main Flow</td><td>1. Customer proceeds to checkout.<br>2. System auto-fills shipping/billing info from Customers table.<br>3. Customer chooses payment method.<br>4. System processes payment via third-party gateway.<br>5. System creates a record in the Orders table (customer ID, date, total, shipping address).<br>6. System updates Inventory to reflect reduced stock.</td></tr>
+        <tr><td>Alternate Flow</td><td>2a. Customer selects a different shipping address than the default on file.</td></tr>
+      </table>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1c. DFD.</span> <span class="marks">[3]</span></p>
+      <p><strong>Entities:</strong> Customer, Payment Gateway, Delivery Person. <strong>Processes:</strong> 1.0 Browse Catalog · 2.0 Login &amp; Manage Cart · 3.0 Process Checkout &amp; Payment · 4.0 Update Inventory &amp; Generate Order · 5.0 Prepare Shipment &amp; Assign Delivery. <strong>Data stores:</strong> D1 Customers · D2 Orders · D3 Inventory.</p>
+    </div>
+    <div class="qbox">
+      <p><span class="ans-label">Q1d. Swimlane Diagram.</span> <span class="marks">[3]</span></p>
+      <p>Lanes: <strong>Customer</strong> (browse → login → add to cart → choose address → pay) → <strong>System</strong> (process payment → create order → update inventory) → <strong>Admin</strong> (review order → generate shipping label) → <strong>Delivery Person</strong> (pick up from warehouse → deliver to customer).</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q2. Info gathering (a) tool [1] (b) sources, adv/disadv, outcome.</span> <span class="marks">[2+2]</span></p>
+      <p><strong>(a) Questionnaire/Survey</strong> — best fit since BookBliss serves the general public.</p>
+      <p><strong>(b) Sources:</strong> existing Bengal Books walk-in customers, competing online bookstores, book category preferences from readers, the payment-gateway vendor for integration constraints.<br>
+      <strong>Merits:</strong> reaches a large, diverse reader base cheaply; anonymous → honest ratings of desired categories/features.<br>
+      <strong>Demerits:</strong> readers unfamiliar with online shopping may skip or misunderstand questions; no way to probe deeper on an interesting answer.<br>
+      <strong>Expected outcome:</strong> a prioritized feature list (e.g. category browsing, wishlist, delivery speed) to shape the SRS before development.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q3a. ERP vs MIS.</span> <span class="marks">[2]</span> — see comparison table in <a href="#systems">Theory §7</a>: ERP integrates operational data company-wide into one system; MIS summarises data into periodic management reports.</p>
+      <p><span class="ans-label">Q3b. Activities — Analysis &amp; Deployment.</span> <span class="marks">[2]</span></p>
+      <p><strong>Analysis:</strong> requirement gathering (interviews/surveys), current-system study, modelling with DFD/use cases, writing the SRS.<br><strong>Deployment:</strong> installing the system in the live environment, migrating data from the old system, training end users, going live.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q4. Required 6th-year revenue for 5% ROI + Profit/Loss via Cash Flow Method.</span> <span class="marks">[4]</span></p>
+      <p>Investment: $7,000 (yr0), +$4,000 (yr3), +$3,000 (yr5). Returns: $1,000 (yr2), $2,600 (yr3), $3,000 (yr4), $6,000 (yr5). Inflation rate = 10%.</p>
+      <table>
+        <tr><th>Year</th><th>Outflow</th><th>Inflow</th><th>Net CF</th><th>(1.10)^n</th><th>PV</th></tr>
+        <tr><td>0</td><td>7000</td><td>—</td><td>−7000</td><td>1.000</td><td>−7000.00</td></tr>
+        <tr><td>2</td><td>—</td><td>1000</td><td>+1000</td><td>1.210</td><td>+826.45</td></tr>
+        <tr><td>3</td><td>4000</td><td>2600</td><td>−1400</td><td>1.331</td><td>−1051.84</td></tr>
+        <tr><td>4</td><td>—</td><td>3000</td><td>+3000</td><td>1.4641</td><td>+2049.04</td></tr>
+        <tr><td>5</td><td>3000</td><td>6000</td><td>+3000</td><td>1.61051</td><td>+1863.13</td></tr>
+      </table>
+      <p><strong>Part 1 — Profit/Loss as given (no year-6 revenue): NPV = −$3,313.22 → LOSS of about $3,313.</strong></p>
+      <p><strong>Part 2 — Revenue needed in year 6 for a 5% overall ROI:</strong><br>
+      Total PV of outflows = 7000 + 4000/1.331 + 3000/1.61051 = 7000 + 3005.26 + 1863.13 = <strong>$11,868.39</strong><br>
+      Required Total PV of inflows (for 5% ROI) = 1.05 × 11,868.39 = <strong>$12,461.81</strong><br>
+      PV of known inflows (yrs 2–5) = 826.45 + 1953.42 + 2049.04 + 3725.53 = <strong>$8,554.44</strong><br>
+      Additional PV still needed = 12,461.81 − 8,554.44 = <strong>$3,907.37</strong><br>
+      Convert to Year-6 revenue: $3,907.37 × (1.10)<sup>6</sup> = 3,907.37 × 1.771561 ≈ <strong>$6,922</strong></p>
+      <div class="examtip"><h4>Exam tip</h4><p>The wording of this question is unusually layered — write both halves clearly labelled "(i) profit/loss with given data" and "(ii) required year-6 revenue" so the examiner can award marks for each part independently even if one has a small arithmetic slip.</p></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ PAPER 251 ============ -->
+  <section id="p251">
+    <div class="card">
+    <div class="paper-header"><h3>Spring 2025 (251) — SmartMed</h3><span class="marks">30 marks · 1hr30</span></div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1a. DFD.</span> <span class="marks">[4]</span></p>
+      <p><strong>Entities:</strong> Patient, Doctor, Pharmacy, Delivery Person, Admin, Payment Gateway.<br>
+      <strong>Processes:</strong> 1.0 Register/Login · 2.0 Book Appointment · 3.0 Conduct Consultation &amp; Issue Prescription · 4.0 Order Medicine from Pharmacy · 5.0 Process Payment &amp; Arrange Delivery · 6.0 Admin Management (schedules, monitoring, stats).<br>
+      <strong>Data stores:</strong> D1 Appointments · D2 Prescriptions · D3 Pharmacies · D4 Orders · D5 Medicines · D6 DeliveryStaff.</p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 780 340" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a6" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2a2318"/></marker></defs>
+          <g font-family="DM Sans" font-size="10.5" fill="#2a2318">
+            <rect x="10" y="120" width="80" height="40" fill="none" stroke="#3f6b64" stroke-width="2"/><text x="50" y="144" text-anchor="middle">Patient</text>
+            <rect x="10" y="10" width="80" height="40" fill="none" stroke="#3f6b64" stroke-width="2"/><text x="50" y="34" text-anchor="middle">Doctor</text>
+            <rect x="690" y="60" width="80" height="40" fill="none" stroke="#3f6b64" stroke-width="2"/><text x="730" y="84" text-anchor="middle">Pharmacy</text>
+            <rect x="690" y="150" width="90" height="40" fill="none" stroke="#3f6b64" stroke-width="2"/><text x="735" y="174" text-anchor="middle" font-size="9">Delivery Person</text>
+            <rect x="10" y="270" width="80" height="40" fill="none" stroke="#3f6b64" stroke-width="2"/><text x="50" y="294" text-anchor="middle">Admin</text>
+
+            <circle cx="190" cy="60" r="36" fill="none" stroke="#a9781e" stroke-width="2"/><text x="190" y="57" text-anchor="middle" font-size="9">1.0 Login</text>
+            <circle cx="300" cy="60" r="38" fill="none" stroke="#a9781e" stroke-width="2"/><text x="300" y="56" text-anchor="middle" font-size="9">2.0 Book</text><text x="300" y="67" text-anchor="middle" font-size="9">Appointment</text>
+            <circle cx="420" cy="60" r="42" fill="none" stroke="#a9781e" stroke-width="2"/><text x="420" y="54" text-anchor="middle" font-size="9">3.0 Consult &amp;</text><text x="420" y="66" text-anchor="middle" font-size="9">Prescribe</text>
+            <circle cx="420" cy="180" r="42" fill="none" stroke="#a9781e" stroke-width="2"/><text x="420" y="174" text-anchor="middle" font-size="9">4.0 Order</text><text x="420" y="186" text-anchor="middle" font-size="9">Medicine</text>
+            <circle cx="560" cy="180" r="42" fill="none" stroke="#a9781e" stroke-width="2"/><text x="560" y="174" text-anchor="middle" font-size="9">5.0 Pay &amp;</text><text x="560" y="186" text-anchor="middle" font-size="9">Deliver</text>
+            <circle cx="190" cy="280" r="36" fill="none" stroke="#a9781e" stroke-width="2"/><text x="190" y="276" text-anchor="middle" font-size="9">6.0 Admin</text><text x="190" y="288" text-anchor="middle" font-size="9">Mgmt</text>
+
+            <path d="M200,240 L170,240 L170,270 L200,270" fill="none" stroke="#3f6b64" stroke-width="1.6"/><text x="235" y="258" font-size="9">D1 Appts</text>
+            <path d="M400,240 L370,240 L370,270 L400,270" fill="none" stroke="#3f6b64" stroke-width="1.6"/><text x="435" y="258" font-size="9">D2 Prescriptions</text>
+            <path d="M660,140 L630,140 L630,165 L660,165" fill="none" stroke="#3f6b64" stroke-width="1.6"/><text x="675" y="130" font-size="9">D3 Pharmacies</text>
+            <path d="M560,240 L530,240 L530,265 L560,265" fill="none" stroke="#3f6b64" stroke-width="1.6"/><text x="580" y="257" font-size="9">D4 Orders / D5 Medicines</text>
+            <path d="M660,215 L630,215 L630,240 L660,240" fill="none" stroke="#3f6b64" stroke-width="1.6"/><text x="695" y="230" font-size="9">D6 DeliveryStaff</text>
+
+            <line x1="90" y1="130" x2="155" y2="70" stroke="#2a2318" marker-end="url(#a6)"/>
+            <line x1="226" y1="60" x2="262" y2="60" stroke="#2a2318" marker-end="url(#a6)"/>
+            <line x1="90" y1="30" x2="378" y2="55" stroke="#2a2318" marker-end="url(#a6)"/>
+            <line x1="420" y1="102" x2="420" y2="138" stroke="#2a2318" marker-end="url(#a6)"/>
+            <line x1="462" y1="180" x2="518" y2="180" stroke="#2a2318" marker-end="url(#a6)"/>
+            <line x1="602" y1="170" x2="690" y2="90" stroke="#2a2318" marker-end="url(#a6)"/>
+            <line x1="602" y1="190" x2="690" y2="170" stroke="#2a2318" marker-end="url(#a6)"/>
+            <line x1="90" y1="145" x2="378" y2="195" stroke="#2a2318" marker-end="url(#a6)"/>
+            <line x1="90" y1="290" x2="154" y2="280" stroke="#2a2318" marker-end="url(#a6)"/>
+          </g>
+        </svg>
+        <div class="diagram-cap">Level-1 DFD — SmartMed</div>
+      </div>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1b. Use Case Diagram (extend + include).</span> <span class="marks">[4]</span></p>
+      <p><strong>Actors:</strong> Patient, Doctor, Pharmacy (secondary), Delivery Person, Admin.<br>
+      <strong>Include:</strong> "Order Medicine" ──include──&gt; "Make Payment" (mandatory to place an order).<br>
+      <strong>Extend:</strong> "Order Medicine Online" ⇢ "Receive Prescription Notification" (extend — only chosen if patient opts to order instead of just downloading).</p>
+    </div>
+    <div class="qbox">
+      <p><span class="ans-label">Q1c. Descriptive form — "Order Medicine".</span> <span class="marks">[4]</span></p>
+      <table>
+        <tr><th>Field</th><th>Detail</th></tr>
+        <tr><td>Actors</td><td>Patient (primary), Pharmacy, Payment Gateway, Delivery Person (secondary)</td></tr>
+        <tr><td>Precondition</td><td>Patient has received a prescription notification after consultation</td></tr>
+        <tr><td>Postcondition</td><td>Order recorded in Orders table; Medicines stock updated; delivery dispatched</td></tr>
+        <tr><td>Main Flow</td><td>1. Patient chooses to order medicine online.<br>2. System forwards prescription to a nearby pharmacy from the Pharmacies table.<br>3. Pharmacy checks availability, responds with price/delivery options.<br>4. Patient confirms the order.<br>5. System saves order in Orders table and updates Medicines quantity.<br>6. Patient pays online via third-party gateway.<br>7. Pharmacy prepares order; a delivery person (from DeliveryStaff) delivers it.</td></tr>
+        <tr><td>Alternate Flow</td><td>1a. Patient chooses to simply download the prescription instead of ordering.</td></tr>
+      </table>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q2. Info gathering tool.</span> <span class="marks">[5]</span></p>
+      <p><strong>Tool chosen:</strong> Interview — SmartMed involves a small set of well-defined, expert stakeholder groups (clinic doctors, pharmacy managers, clinic admins) rather than an anonymous mass audience, so deep, clarifiable conversations matter more than reach.</p>
+      <p><strong>Sources:</strong> doctors and clinic administrators, pharmacy partner managers, existing patients of the private clinic network, delivery-staff coordinators.<br>
+      <strong>Merits:</strong> can clarify medical workflow nuances (e.g. prescription format needs) on the spot; builds trust with clinical stakeholders who'll actually use the system daily.<br>
+      <strong>Demerits:</strong> doctors have limited available time, making scheduling difficult; only reaches a small sample, so patient-side needs may be under-represented.<br>
+      <strong>Expected outcome:</strong> a validated clinical workflow (booking → consultation → prescription → delivery) and a confirmed list of must-have fields for each database table.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q3a. CRM &amp; ES key features.</span> <span class="marks">[2]</span> — see <a href="#systems">Theory §7</a>.<br>
+      <span class="ans-label">Q3b. Prototyping SDLC steps.</span> <span class="marks">[2]</span> — see diagram in <a href="#sdlc">Theory §8</a>.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q4. Feasibility Analysis definition + Cash Flow Method.</span> <span class="marks">[1+3]</span></p>
+      <p><strong>Feasibility Analysis:</strong> a pre-project study judging whether the proposed system is worth building, across technical, economic, operational, schedule, and legal dimensions (see <a href="#feasibility">Theory §9</a>).</p>
+      <p>Investment: $10,000 (yr0), +$4,000 (yr1), +$6,000 (yr3). Returns: $2,000 (yr2), $3,500 (yr3), $4,500 (yr4), $9,000 (yr5). Rate = 9%.</p>
+      <table>
+        <tr><th>Year</th><th>Outflow</th><th>Inflow</th><th>Net CF</th><th>(1.09)^n</th><th>PV</th></tr>
+        <tr><td>0</td><td>10000</td><td>—</td><td>−10000</td><td>1.000</td><td>−10000.00</td></tr>
+        <tr><td>1</td><td>4000</td><td>—</td><td>−4000</td><td>1.090</td><td>−3669.72</td></tr>
+        <tr><td>2</td><td>—</td><td>2000</td><td>+2000</td><td>1.1881</td><td>+1683.36</td></tr>
+        <tr><td>3</td><td>6000</td><td>3500</td><td>−2500</td><td>1.29503</td><td>−1930.46</td></tr>
+        <tr><td>4</td><td>—</td><td>4500</td><td>+4500</td><td>1.41158</td><td>+3187.91</td></tr>
+        <tr><td>5</td><td>—</td><td>9000</td><td>+9000</td><td>1.53862</td><td>+5849.38</td></tr>
+      </table>
+      <p><strong>NPV = −$4,879.53 → LOSS of approximately $4,880.</strong> Feasibility conclusion: at 9% interest, this venture is not economically feasible as structured.</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ PAPER 252 ============ -->
+  <section id="p252">
+    <div class="card">
+    <div class="paper-header"><h3>Summer 2025 (252) — UIU Grade Change / I-Grade Module</h3><span class="marks">30 marks · 1hr30</span></div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1a. DFD.</span> <span class="marks">[4]</span></p>
+      <p><strong>Entities:</strong> Student, Course Teacher, Program Office, Department Head/Dean, Vice Chancellor (VC).<br>
+      <strong>Processes:</strong> 1.0 Submit Application · 2.0 Review by Teacher &amp; Program Office · 3.0 Process I-Grade (schedule exam / evaluate script) · 4.0 Verify &amp; Forward to Dean/VC · 5.0 Final Approval &amp; Update Result · 6.0 Notify Stakeholders.<br>
+      <strong>Data stores:</strong> D1 Student Result Data Table · D2 Student Result History · D3 Course Teacher Performance Record.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1b. Activity Diagram.</span> <span class="marks">[2]</span></p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a7" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2a2318"/></marker></defs>
+          <g font-family="DM Sans" font-size="10.5" fill="#2a2318">
+            <circle cx="60" cy="20" r="8" fill="#2a2318"/>
+            <rect x="10" y="45" width="110" height="34" rx="8" fill="none" stroke="#a9781e"/><text x="65" y="66" text-anchor="middle" font-size="9">Submit Application</text>
+            <polygon points="65,95 100,115 65,135 30,115" fill="none" stroke="#b3462c"/><text x="65" y="119" text-anchor="middle" font-size="8">Approved?</text>
+            <rect x="150" y="100" width="90" height="30" rx="8" fill="none" stroke="#a9781e"/><text x="195" y="119" text-anchor="middle" font-size="8">End (Rejected)</text>
+            <polygon points="65,160 100,180 65,200 30,180" fill="none" stroke="#b3462c"/><text x="65" y="184" text-anchor="middle" font-size="8">Type = I-Grade?</text>
+            <rect x="10" y="220" width="120" height="30" rx="8" fill="none" stroke="#a9781e"/><text x="70" y="239" text-anchor="middle" font-size="8">Schedule Make-up Exam</text>
+            <rect x="150" y="220" width="120" height="30" rx="8" fill="none" stroke="#a9781e"/><text x="210" y="239" text-anchor="middle" font-size="8">Upload Grade Sheet</text>
+            <rect x="10" y="265" width="150" height="30" rx="8" fill="none" stroke="#a9781e"/><text x="85" y="284" text-anchor="middle" font-size="8">Evaluate Script &amp; Prep Sheet</text>
+            <rect x="220" y="310" width="140" height="30" rx="8" fill="none" stroke="#a9781e"/><text x="290" y="329" text-anchor="middle" font-size="8">Verify vs Result Data</text>
+            <polygon points="290,350 325,370 290,390 255,370" fill="none" stroke="#b3462c"/><text x="290" y="374" text-anchor="middle" font-size="8">Mismatch?</text>
+            <rect x="350" y="360" width="120" height="30" rx="8" fill="none" stroke="#a9781e"/><text x="410" y="379" text-anchor="middle" font-size="8">Notify Teacher</text>
+            <rect x="500" y="150" width="150" height="30" rx="8" fill="none" stroke="#a9781e"/><text x="575" y="169" text-anchor="middle" font-size="8">Dept Head/Dean Review</text>
+            <rect x="500" y="200" width="150" height="30" rx="8" fill="none" stroke="#a9781e"/><text x="575" y="219" text-anchor="middle" font-size="8">VC Final Decision</text>
+            <rect x="500" y="250" width="150" height="30" rx="8" fill="none" stroke="#a9781e"/><text x="575" y="269" text-anchor="middle" font-size="8">Update Result + Notify</text>
+            <circle cx="575" cy="310" r="9" fill="none" stroke="#2a2318"/><circle cx="575" cy="310" r="5" fill="#2a2318"/>
+
+            <line x1="60" y1="28" x2="60" y2="43" stroke="#2a2318" marker-end="url(#a7)"/>
+            <line x1="65" y1="79" x2="65" y2="93" stroke="#2a2318" marker-end="url(#a7)"/>
+            <line x1="100" y1="115" x2="150" y2="115" stroke="#2a2318" marker-end="url(#a7)"/><text x="115" y="110" font-size="8">No</text>
+            <line x1="65" y1="135" x2="65" y2="158" stroke="#2a2318" marker-end="url(#a7)"/><text x="70" y="150" font-size="8">Yes</text>
+            <line x1="40" y1="195" x2="70" y2="218" stroke="#2a2318" marker-end="url(#a7)"/><text x="20" y="212" font-size="8">Yes</text>
+            <line x1="95" y1="195" x2="210" y2="218" stroke="#2a2318" marker-end="url(#a7)"/><text x="150" y="205" font-size="8">No</text>
+            <line x1="70" y1="250" x2="85" y2="263" stroke="#2a2318" marker-end="url(#a7)"/>
+            <line x1="85" y1="295" x2="260" y2="308" stroke="#2a2318" marker-end="url(#a7)"/>
+            <line x1="210" y1="250" x2="270" y2="308" stroke="#2a2318" marker-end="url(#a7)"/>
+            <line x1="325" y1="370" x2="350" y2="375" stroke="#2a2318" marker-end="url(#a7)"/><text x="330" y="365" font-size="8">Yes</text>
+            <line x1="290" y1="350" x2="500" y2="165" stroke="#2a2318" marker-end="url(#a7)"/><text x="380" y="260" font-size="8">No</text>
+            <line x1="575" y1="180" x2="575" y2="198" stroke="#2a2318" marker-end="url(#a7)"/>
+            <line x1="575" y1="230" x2="575" y2="248" stroke="#2a2318" marker-end="url(#a7)"/>
+            <line x1="575" y1="280" x2="575" y2="300" stroke="#2a2318" marker-end="url(#a7)"/>
+          </g>
+        </svg>
+        <div class="diagram-cap">Activity diagram — grade change / I-grade application lifecycle</div>
+      </div>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1c. Use Case Diagram (extend/include).</span> <span class="marks">[2]</span></p>
+      <p><strong>Actors:</strong> Student, Course Teacher, Program Office, Dept Head/Dean, VC.<br>
+      <strong>Include:</strong> "Submit Grade/I-Grade Application" ──include──&gt; "Verify Against Student Result Data" (this verification always happens).<br>
+      <strong>Extend:</strong> "Schedule Make-up Exam" ⇢ "Review Application" (only applies conditionally, for I-grade applications, not grade-change ones).</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1d. Descriptive form — "Submit Grade/I-Grade Application".</span> <span class="marks">[4]</span></p>
+      <table>
+        <tr><th>Field</th><th>Detail</th></tr>
+        <tr><td>Actors</td><td>Student (primary); Course Teacher, Program Office, Dept Head/Dean, VC (secondary reviewers)</td></tr>
+        <tr><td>Precondition</td><td>Student has a valid academic justification for a grade change or I-grade</td></tr>
+        <tr><td>Postcondition</td><td>Result Data Table permanently updated (if approved) and all parties notified</td></tr>
+        <tr><td>Main Flow</td><td>1. Student submits application with justification.<br>2. Course teacher reviews (may reject with justification).<br>3. Program office reviews (may reject with justification).<br>4. If I-grade: teacher schedules make-up exam, evaluates script, prepares grade sheet. If grade-change: teacher uploads updated grade sheet directly.<br>5. Program office verifies documents against Student Result Data Table.<br>6. If no issues, forwarded to Dept Head/Dean, then VC for final decision.<br>7. On VC approval, Result Data Table is updated; all relevant people notified.</td></tr>
+        <tr><td>Alternate Flow</td><td>5a. If a mismatch/error is found, the course teacher is notified to correct it.<br>6a. Application may be rejected at the Dept Head/Dean stage.</td></tr>
+      </table>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q2. Info gathering tool + comparison with two weaker tools.</span> <span class="marks">[5]</span></p>
+      <p><strong>Tool chosen:</strong> JAD (Joint Application Development) — this module touches multiple UIU offices at once (course teacher, program office, Dept Head/Dean, VC office), so getting them aligned together beats sequential one-on-one methods.</p>
+      <p><strong>Merits:</strong> surfaces cross-department disagreements immediately (e.g. what counts as a valid "mismatch"); produces faster consensus on the approval workflow.<br>
+      <strong>Demerits:</strong> hard to get VC-level and Dean-level participants in the same session; a dominant participant could steer requirements unfairly.</p>
+      <p><strong>Why JAD beats two other tools here:</strong><br>
+      • <em>Questionnaire</em> is weaker — this is an internal, cross-departmental workflow with only a handful of specific offices involved, not an anonymous mass audience, so a survey wastes the chance to resolve conflicts directly.<br>
+      • <em>Observation</em> is weaker — the process doesn't exist yet (it's being newly automated), so there's no live workflow to observe.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q3a. ES vs DSS — do they work the same way?</span> <span class="marks">[2]</span> — No; see the two differences in <a href="#systems">Theory §7</a> comparison table.</p>
+      <p><span class="ans-label">Q3b. SDLC phases + effect of skipping Requirement Gathering.</span> <span class="marks">[1+2]</span> — see <a href="#sdlc">Theory §8</a>.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q4. Cash Flow Method (escalating investment/return pattern).</span> <span class="marks">[3]</span></p>
+      <p>Year0 investment $20,000; each of the next two years' investment is $10,000 more than the previous year's → Year1 = $30,000, Year2 = $40,000. Returns: Year2 = half of Year1's investment = $15,000; Year3 = equal to Year2's investment = $40,000; Year4 = twice Year3's figure = $80,000; Year5 = $50,000. Depreciation/discount rate = 8%.</p>
+      <table>
+        <tr><th>Year</th><th>Outflow</th><th>Inflow</th><th>Net CF</th><th>(1.08)^n</th><th>PV</th></tr>
+        <tr><td>0</td><td>20000</td><td>—</td><td>−20000</td><td>1.000</td><td>−20000.00</td></tr>
+        <tr><td>1</td><td>30000</td><td>—</td><td>−30000</td><td>1.080</td><td>−27777.78</td></tr>
+        <tr><td>2</td><td>40000</td><td>15000</td><td>−25000</td><td>1.1664</td><td>−21433.47</td></tr>
+        <tr><td>3</td><td>—</td><td>40000</td><td>+40000</td><td>1.259712</td><td>+31753.29</td></tr>
+        <tr><td>4</td><td>—</td><td>80000</td><td>+80000</td><td>1.360489</td><td>+58802.39</td></tr>
+        <tr><td>5</td><td>—</td><td>50000</td><td>+50000</td><td>1.469328</td><td>+34029.16</td></tr>
+      </table>
+      <p><strong>NPV = +$55,373.59 → PROFIT of approximately $55,374.</strong></p>
+      <div class="pitfall"><h4>Note the ambiguous wording</h4><p>The paper says year-4's return is "twice the investment made in year 3" — but no investment happens in year 3. This is almost certainly meant as twice the <em>year-3 cash-flow figure</em> ($40,000 × 2 = $80,000), which is what's used above. If your teacher clarifies differently in class, just swap the Year-4 inflow number and re-run the same PV table — the method stays identical.</p></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ PAPER 253 ============ -->
+  <section id="p253">
+    <div class="card">
+    <div class="paper-header"><h3>Fall 2025 (253) — National Library Network (NLN)</h3><span class="marks">30 marks · 1hr30</span></div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1a. DFD.</span> <span class="marks">[4]</span></p>
+      <p><strong>Entities:</strong> User/Member, Branch Operations Unit (BOU), Logistics Unit, Finance Unit, Central Network Authority (CNA).<br>
+      <strong>Processes:</strong> 1.0 Submit Request &amp; Auto-Check · 2.0 BOU Review &amp; Resource Verification · 3.0 Process Inter-Branch Transfer (Logistics) · 4.0 Process Membership Upgrade (Finance) · 5.0 CNA Final Audit &amp; Approval · 6.0 Send Notifications.<br>
+      <strong>Data stores:</strong> D1 User Activity Table · D2 Logistics Tracking Table · D3 Membership Capacity Table · D4 Membership Status Table · D5 Network Audit Log Table.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1b. Activity diagram — InterBranchBookRequests.</span> <span class="marks">[3]</span></p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a8" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#2a2318"/></marker></defs>
+          <g font-family="DM Sans" font-size="10" fill="#2a2318">
+            <circle cx="60" cy="20" r="8" fill="#2a2318"/>
+            <rect x="10" y="45" width="130" height="32" rx="8" fill="none" stroke="#a9781e"/><text x="75" y="65" text-anchor="middle" font-size="9">Submit Book Request</text>
+            <rect x="10" y="95" width="130" height="32" rx="8" fill="none" stroke="#a9781e"/><text x="75" y="115" text-anchor="middle" font-size="9">Auto-Check Limits/Dues</text>
+            <polygon points="75,145 115,165 75,185 35,165" fill="none" stroke="#b3462c"/><text x="75" y="169" text-anchor="middle" font-size="8">Issue Found?</text>
+            <rect x="160" y="150" width="120" height="32" rx="8" fill="none" stroke="#a9781e"/><text x="220" y="170" text-anchor="middle" font-size="9">Notify User — End</text>
+            <rect x="10" y="200" width="140" height="32" rx="8" fill="none" stroke="#a9781e"/><text x="80" y="220" text-anchor="middle" font-size="9">BOU Verifies Copy Availability</text>
+            <polygon points="80,250 120,270 80,290 40,270" fill="none" stroke="#b3462c"/><text x="80" y="274" text-anchor="middle" font-size="8">Copy Avail?</text>
+            <rect x="160" y="255" width="150" height="32" rx="8" fill="none" stroke="#a9781e"/><text x="235" y="275" text-anchor="middle" font-size="9">BOU Stops + Remark — End</text>
+            <rect x="10" y="305" width="150" height="32" rx="8" fill="none" stroke="#a9781e"/><text x="85" y="325" text-anchor="middle" font-size="9">Logistics Schedules Courier</text>
+            <rect x="10" y="350" width="150" height="32" rx="8" fill="none" stroke="#a9781e"/><text x="85" y="370" text-anchor="middle" font-size="9">Update Logistics Tracking</text>
+            <rect x="200" y="350" width="150" height="32" rx="8" fill="none" stroke="#a9781e"/><text x="275" y="370" text-anchor="middle" font-size="9">Book Arrives — Auto-Activate</text>
+            <rect x="400" y="350" width="150" height="32" rx="8" fill="none" stroke="#a9781e"/><text x="475" y="370" text-anchor="middle" font-size="9">CNA Final Audit Review</text>
+            <polygon points="475,400 515,420 475,440 435,420" fill="none" stroke="#b3462c"/><text x="475" y="424" text-anchor="middle" font-size="8">Discrepancy?</text>
+            <circle cx="475" cy="452" r="9" fill="none" stroke="#2a2318"/><circle cx="475" cy="452" r="5" fill="#2a2318"/>
+
+            <line x1="60" y1="28" x2="65" y2="43" stroke="#2a2318" marker-end="url(#a8)"/>
+            <line x1="75" y1="77" x2="75" y2="93" stroke="#2a2318" marker-end="url(#a8)"/>
+            <line x1="75" y1="127" x2="75" y2="143" stroke="#2a2318" marker-end="url(#a8)"/>
+            <line x1="115" y1="165" x2="160" y2="166" stroke="#2a2318" marker-end="url(#a8)"/><text x="130" y="160" font-size="8">Yes</text>
+            <line x1="75" y1="185" x2="80" y2="198" stroke="#2a2318" marker-end="url(#a8)"/><text x="85" y="195" font-size="8">No</text>
+            <line x1="80" y1="232" x2="80" y2="248" stroke="#2a2318" marker-end="url(#a8)"/>
+            <line x1="120" y1="270" x2="160" y2="271" stroke="#2a2318" marker-end="url(#a8)"/><text x="135" y="265" font-size="8">No</text>
+            <line x1="80" y1="290" x2="85" y2="303" stroke="#2a2318" marker-end="url(#a8)"/><text x="90" y="300" font-size="8">Yes</text>
+            <line x1="85" y1="337" x2="85" y2="348" stroke="#2a2318" marker-end="url(#a8)"/>
+            <line x1="160" y1="366" x2="200" y2="366" stroke="#2a2318" marker-end="url(#a8)"/>
+            <line x1="350" y1="366" x2="400" y2="366" stroke="#2a2318" marker-end="url(#a8)"/>
+            <line x1="475" y1="382" x2="475" y2="398" stroke="#2a2318" marker-end="url(#a8)"/>
+            <line x1="475" y1="440" x2="475" y2="443" stroke="#2a2318" marker-end="url(#a8)"/><text x="490" y="437" font-size="8">No → Approve, notify all</text>
+            <path d="M435,420 C300,420 300,220 400,352" fill="none" stroke="#2a2318" marker-end="url(#a8)"/><text x="330" y="300" font-size="8">Yes → return to unit for correction</text>
+          </g>
+        </svg>
+        <div class="diagram-cap">Activity diagram — InterBranchBookRequests workflow</div>
+      </div>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1c. Use Case Diagram (extend/include).</span> <span class="marks">[3]</span></p>
+      <p><strong>Actors:</strong> User/Member, BOU, Logistics Unit, Finance Unit, CNA.<br>
+      <strong>Include:</strong> "Request Inter-Branch Book Transfer" ──include──&gt; "Auto-Check Limits/Dues/History" (this validation always runs first).<br>
+      <strong>Extend:</strong> "Correct Discrepancy" ⇢ "CNA Final Audit Review" (only triggers conditionally, if a discrepancy is found).</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q1d. Descriptive form — "Request Inter-Branch Book Transfer".</span> <span class="marks">[4]</span></p>
+      <table>
+        <tr><th>Field</th><th>Detail</th></tr>
+        <tr><td>Actors</td><td>User/Member (primary); BOU, Logistics Unit, CNA (secondary)</td></tr>
+        <tr><td>Precondition</td><td>User is logged in with no outstanding dues beyond policy limits</td></tr>
+        <tr><td>Postcondition</td><td>Book reservation activated for the user at the destination branch; records permanently updated</td></tr>
+        <tr><td>Main Flow</td><td>1. User requests to transfer/reserve a book from another branch.<br>2. System auto-checks borrowing limits, dues, and reservation history.<br>3. Request is forwarded to destination branch's BOU.<br>4. BOU checks copy availability.<br>5. Logistics Unit schedules courier movement, updating the Logistics Tracking Table at each stage.<br>6. Book arrives at destination branch; reservation auto-activates.<br>7. CNA performs final audit using the Network Audit Log Table and approves.<br>8. Notifications sent to user, BOU, CNA, and Logistics Unit.</td></tr>
+        <tr><td>Alternate Flow</td><td>2a. If an issue is detected during auto-check, request is halted and user notified.<br>4a. If no copy is available, BOU stops the request with an internal remark.<br>7a. If CNA finds a discrepancy, request returns to the relevant unit for correction.</td></tr>
+      </table>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q2a. Info gathering tool.</span> <span class="marks">[1+2]</span></p>
+      <p><strong>Tool chosen:</strong> JAD — the process spans BOU, Logistics, Finance, and CNA simultaneously, so a joint session resolves handoff rules faster than separate interviews.<br>
+      <strong>Merits:</strong> aligns all four units on shared rules (e.g. what counts as a "discrepancy") in one sitting.<br>
+      <strong>Demerits:</strong> difficult to coordinate schedules across four different operational units at once.</p>
+      <p><span class="ans-label">Q2b. What is MoSCoW and why used?</span> <span class="marks">[2]</span> — see <a href="#moscow">Theory §6</a>.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q3a(i). SDLC steps.</span> <span class="marks">[1]</span> — Planning → Analysis → Design → Implementation → Testing → Deployment → Maintenance.</p>
+      <p><span class="ans-label">Q3a(ii). Design vs Deployment vs Maintenance.</span> <span class="marks">[3]</span> — see <a href="#sdlc">Theory §8</a> comparison card.</p>
+      <p><span class="ans-label">Q3b. Full forms.</span> <span class="marks">[1]</span> — <strong>ES</strong> = Expert System; <strong>SaaS</strong> = Software as a Service.</p>
+    </div>
+
+    <div class="qbox">
+      <p><span class="ans-label">Q4. Cash Flow Method — invest or not?</span> <span class="marks">[3]</span></p>
+      <p>Investment: $10,000 (yr0), +$4,000 (yr1), +$6,000 (yr3, i.e. $2,000 more than year1's $4,000). Returns: $2,000 (yr2), $3,500 (yr3), $4,500 (yr4), $8,000 (yr5). Rate = 9%.</p>
+      <table>
+        <tr><th>Year</th><th>Outflow</th><th>Inflow</th><th>Net CF</th><th>(1.09)^n</th><th>PV</th></tr>
+        <tr><td>0</td><td>10000</td><td>—</td><td>−10000</td><td>1.000</td><td>−10000.00</td></tr>
+        <tr><td>1</td><td>4000</td><td>—</td><td>−4000</td><td>1.090</td><td>−3669.72</td></tr>
+        <tr><td>2</td><td>—</td><td>2000</td><td>+2000</td><td>1.1881</td><td>+1683.36</td></tr>
+        <tr><td>3</td><td>6000</td><td>3500</td><td>−2500</td><td>1.29503</td><td>−1930.46</td></tr>
+        <tr><td>4</td><td>—</td><td>4500</td><td>+4500</td><td>1.41158</td><td>+3188.21</td></tr>
+        <tr><td>5</td><td>—</td><td>8000</td><td>+8000</td><td>1.53862</td><td>+5199.45</td></tr>
+      </table>
+      <p><strong>NPV = −$5,529.16 → LOSS of approximately $5,529. Recommendation: do NOT invest</strong> — the discounted returns don't cover the discounted investment at a 9% rate.</p>
+    </div>
+    </div>
+  </section>
+
+  <footer>
+    Built from your 6 uploaded CSE 3411 past papers, Tanvir. Redraw every diagram by hand at least once before the exam — muscle memory on the include/extend arrow direction is worth more than re-reading this page a 5th time. Best of luck! 🎯
+  </footer>
+
+</main>
+</div>
+
+<button class="backtotop" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  function toggleTheme(){
+    const html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => {
+    topBtn.style.display = window.scrollY > 500 ? 'block' : 'none';
+  });
+</script>
+
+</body>
+</html>
